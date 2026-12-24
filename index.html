@@ -1408,5 +1408,88 @@
       }
     }
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCDCqGbvacyJkNwUhFlrlS4sIeOebbEeRU",
+    authDomain: "workout-app1-9c5cb.firebaseapp.com",
+    projectId: "workout-app1-9c5cb",
+    storageBucket: "workout-app1-9c5cb.firebasestorage.app",
+    messagingSenderId: "1035072450570",
+    appId: "1:1035072450570:web:611f6caf1cb13b7cf6eff3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  let unsubscribeDoc = null;
+  let currentUser = null;
+
+  function docRefForUser(uid) {
+    return doc(db, "users", uid, "workouts", "state");
+  }
+
+  window.WorkoutSync = {
+    signIn: () => signInWithPopup(auth, provider),
+    signOut: () => signOut(auth),
+    async saveState(payload) {
+      if (!currentUser) return;
+      await setDoc(
+        docRefForUser(currentUser.uid),
+        { ...payload, updatedAt: Date.now() },
+        { merge: true }
+      );
+    }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (unsubscribeDoc) {
+      unsubscribeDoc();
+      unsubscribeDoc = null;
+    }
+
+    if (!user) {
+      window.dispatchEvent(new CustomEvent("workout-auth-changed", { detail: { user: null } }));
+      return;
+    }
+
+    const ref = docRefForUser(user.uid);
+    const snap = await getDoc(ref);
+    const localPayload = typeof window.getWorkoutStateForSync === "function"
+      ? window.getWorkoutStateForSync()
+      : null;
+
+    if (!snap.exists() && localPayload) {
+      await setDoc(ref, { ...localPayload, updatedAt: Date.now() }, { merge: true });
+    }
+
+    unsubscribeDoc = onSnapshot(ref, (docSnap) => {
+      if (!docSnap.exists()) return;
+      window.dispatchEvent(
+        new CustomEvent("workout-cloud-update", { detail: docSnap.data() })
+      );
+    });
+
+    window.dispatchEvent(new CustomEvent("workout-auth-changed", { detail: { user } }));
+  });
+</script>
 </body>
 </html>
