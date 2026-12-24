@@ -4,1409 +4,827 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>30-Min Hypertrophy Tracker</title>
-  <!-- PWA Metadata & Home-Screen Icon -->
   <meta name="theme-color" content="#0f1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="30-Min Hyp" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1115'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='%23171a21' stroke='%2310b981' stroke-width='4'/%3E%3Cpath d='M70 22L34 70h28l-6 36 38-48H66l4-36z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1115'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M70 22L34 70h28l-6 36 38-48H66l4-36z' fill='%2310b981'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1115'/%3E%3Cpath d='M70 22L34 70h28l-6 36 38-48H66l4-36z' fill='%2310b981'/%3E%3C/svg%3E" />
-  <link id="pwaManifestLink" rel="manifest" />
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
             bgBase: '#0f1115',
             surface: '#171a21',
             surfaceHover: '#1f242e',
             borderSubtle: '#262c38',
             accent: '#10b981',
-            accentHover: '#059669',
+            accentDark: '#059669'
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
     body {
       background-color: #0f1115;
       color: #f3f4f6;
-      font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f1115;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #262c38;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #374151;
-    }
-    /* Hide number input spinners */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen pb-32 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Top Sticky Header & Session Timer -->
-  <header class="sticky top-0 z-30 bg-[#0f1115]/90 backdrop-blur-md border-b border-borderSubtle">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <!-- Brand -->
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#0f1115]/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">30-Min Hypertrophy</h1>
+          <h1 class="text-base font-extrabold tracking-tight text-white truncate">30-Min Hypertrophy</h1>
           <p class="text-[11px] text-gray-400 truncate">4-Day Split • Mace, DB &amp; BW</p>
         </div>
       </div>
 
-      <!-- 30:00 Session Countdown Timer -->
-      <div class="flex items-center gap-1.5 sm:gap-2 bg-surface border border-borderSubtle rounded-xl px-2.5 py-1.5 shrink-0">
-        <div class="text-right mr-1">
-          <div class="text-[9px] uppercase tracking-wider text-gray-400 font-semibold leading-none">Session</div>
-          <div id="sessionTimerDisplay" class="font-mono text-sm sm:text-base font-bold text-white leading-tight">30:00</div>
+      <!-- Session Timer -->
+      <div class="flex items-center gap-1.5 bg-surface border border-borderSubtle rounded-xl px-2.5 py-1.5 shrink-0">
+        <div class="text-right leading-none pr-1">
+          <div class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Session</div>
+          <div id="sessionTimerDisplay" class="text-sm font-bold tabular-nums text-white">30:00</div>
         </div>
-        <button id="sessionToggleBtn" aria-label="Start or pause session timer" class="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-[#0f1115] flex items-center justify-center transition active:scale-95">
-          <svg id="sessionPlayIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg id="sessionPauseIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <button id="sessionToggleBtn" class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0f1115] flex items-center justify-center transition" title="Start / Pause Session">
+          <svg id="sessionPlayIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <button id="sessionResetBtn" aria-label="Reset session timer" class="w-8 h-8 rounded-lg bg-surfaceHover hover:bg-gray-700 text-gray-300 flex items-center justify-center transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
+        <button id="sessionResetBtn" class="w-7 h-7 rounded-lg bg-surfaceHover hover:bg-gray-700 text-gray-300 flex items-center justify-center transition" title="Reset Session Timer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Thin Day Progress Bar -->
-    <div class="w-full h-1 bg-surface overflow-hidden">
-      <div id="topProgressBar" class="h-full bg-emerald-500 transition-all duration-300 ease-out" style="width: 0%"></div>
+    <!-- Sync & Equipment Bar -->
+    <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">20 lb Mace</span>
+        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">Pull-up &amp; Dip Bar</span>
+        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">1× 30 lb DB</span>
+        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">2× 20 lb DB</span>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <button id="tipsBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold transition">
+          Tips
+        </button>
+        <button id="authBtn" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-200 text-[11px] font-semibold flex items-center gap-1.5 transition">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
+          <span id="authBtnLabel">Sign in to Sync</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-5">
-
-    <!-- Quick Utility Bar: Equipment Badge & Hypertrophy Tips -->
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-[11px] text-gray-400">
-        <span class="px-2.5 py-1 rounded-full bg-surface border border-borderSubtle whitespace-nowrap">20 lb Mace</span>
-        <span class="px-2.5 py-1 rounded-full bg-surface border border-borderSubtle whitespace-nowrap">Pull-up &amp; Dip Bar</span>
-        <span class="px-2.5 py-1 rounded-full bg-surface border border-borderSubtle whitespace-nowrap">1x 30 lb DB</span>
-        <span class="px-2.5 py-1 rounded-full bg-surface border border-borderSubtle whitespace-nowrap">2x 20 lb DB</span>
-      </div>
-      <button id="openTipsBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition active:scale-95 shrink-0">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        Hypertrophy Tips
-      </button>
-    </div>
+  <!-- Main App Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
     <!-- Day Selector Tabs -->
-    <div id="dayTabs" class="grid grid-cols-4 gap-2" role="tablist">
-      <!-- Populated by JS -->
-    </div>
+    <div id="dayTabs" class="grid grid-cols-4 gap-2"></div>
 
-    <!-- Active Day Header & Progress Summary -->
-    <section class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
+    <!-- Active Day Summary Card -->
+    <section class="bg-surface border border-borderSubtle rounded-2xl p-4 flex items-center justify-between gap-4">
+      <div class="min-w-0">
         <div class="flex items-center gap-2 mb-1">
-          <span id="dayBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">Day 1</span>
-          <span id="dayFocusBadge" class="text-xs text-gray-400 font-medium">Glutes &amp; Hamstrings</span>
+          <span id="dayBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">Day 1</span>
+          <span id="dayFocus" class="text-xs text-gray-400 truncate">Glutes &amp; Hamstrings</span>
         </div>
-        <h2 id="dayTitle" class="text-lg sm:text-xl font-bold text-white tracking-tight">Posterior Chain + Core</h2>
+        <h2 id="dayTitle" class="text-lg font-extrabold text-white tracking-tight truncate">Posterior Chain + Core</h2>
       </div>
-
-      <div class="flex items-center gap-4 shrink-0">
-        <div class="text-left sm:text-right">
-          <div class="text-xs text-gray-400 font-medium">Completion</div>
-          <div class="flex items-baseline gap-1.5">
-            <span id="progressPercentText" class="text-xl font-extrabold text-emerald-400">0%</span>
-            <span id="progressCountText" class="text-xs text-gray-400">(0/17 sets)</span>
-          </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="text-right">
+          <div class="text-[11px] text-gray-400 font-medium">Completion</div>
+          <div class="text-sm font-bold text-white"><span id="completionPct" class="text-emerald-400">0%</span> <span id="completionCount" class="text-xs font-normal text-gray-400">(0/0 sets)</span></div>
         </div>
-        <!-- Circular SVG Progress Ring -->
-        <div class="relative w-12 h-12 shrink-0">
-          <svg class="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
-            <path class="text-borderSubtle" stroke="currentColor" stroke-width="3.5" fill="none"
-              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            <path id="progressRingPath" class="text-emerald-500 transition-all duration-300 ease-out" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-dasharray="0, 100"
-              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-          </svg>
-        </div>
+        <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#262c38" stroke-width="3.2"/>
+          <path id="progressRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0, 100"/>
+        </svg>
       </div>
     </section>
 
-    <!-- Auto-Rest Toggle -->
-    <div class="flex items-center justify-between px-1">
-      <p class="text-xs text-gray-400">Tap any set check to log progress</p>
-      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-        <span class="text-xs text-gray-300 font-medium">Auto-start rest timer</span>
-        <input type="checkbox" id="autoRestToggle" class="sr-only peer" checked>
-        <div class="relative w-9 h-5 bg-surface border border-borderSubtle peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 peer-checked:after:bg-[#0f1115] after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-emerald-500 peer-checked:border-emerald-500"></div>
+    <!-- Controls Bar -->
+    <div class="flex items-center justify-between text-xs px-1">
+      <span class="text-gray-400">Tap any set circle to log &amp; track progress</span>
+      <label class="flex items-center gap-2 cursor-pointer select-none">
+        <span class="text-gray-300 font-medium">Auto-start rest timer</span>
+        <input id="autoRestToggle" type="checkbox" class="sr-only peer" checked />
+        <div class="w-9 h-5 bg-surface border border-borderSubtle rounded-full peer peer-checked:bg-emerald-500 relative transition">
+          <div class="w-3.5 h-3.5 bg-white rounded-full absolute top-0.5 left-0.5 transition peer-checked:translate-x-4"></div>
+        </div>
       </label>
     </div>
 
     <!-- Exercise Cards Container -->
-    <div id="exercisesContainer" class="space-y-4">
-      <!-- Populated by JS -->
-    </div>
+    <div id="exercisesList" class="space-y-3"></div>
 
-    <!-- Action Buttons: Finish Workout & Reset Day -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <button id="finishWorkoutBtn" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0f1115] font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-lg shadow-emerald-500/10">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
+    <!-- Primary Actions -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+      <button id="finishWorkoutBtn" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#0f1115] font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/10">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
         Finish &amp; Log Workout
       </button>
-      <button id="resetDayBtn" class="w-full py-3.5 px-4 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
+      <button id="resetDayBtn" class="w-full py-3.5 px-4 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         Reset Day Checks
       </button>
     </div>
 
-    <!-- Collapsible History / Log View -->
+    <!-- Workout History Accordion -->
     <section class="bg-surface border border-borderSubtle rounded-2xl overflow-hidden">
-      <button id="historyToggleBtn" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-surfaceHover/60 transition">
-        <div class="flex items-center gap-2.5">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span class="text-sm font-bold text-white">Workout History</span>
-          <span id="historyCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-bgBase text-gray-400 border border-borderSubtle">0</span>
+      <button id="historyToggleBtn" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-surfaceHover/60 transition">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="font-bold text-sm text-white">Workout History</span>
+          <span id="historyCount" class="px-1.5 py-0.5 rounded-full bg-bgBase border border-borderSubtle text-[11px] font-semibold text-gray-300">0</span>
         </div>
-        <svg id="historyChevron" class="w-4 h-4 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
+        <svg id="historyChevron" class="w-4 h-4 text-gray-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <div id="historyContent" class="hidden border-t border-borderSubtle px-4 sm:px-5 py-4 space-y-3">
-        <!-- Backup, Sync & PR Summary Bar -->
-        <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-borderSubtle/60">
-          <div class="flex items-center gap-1.5">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
-            <span id="syncStatusText" class="text-[11px] font-medium text-gray-400">Initializing sync…</span>
-          </div>
+
+      <div id="historyPanel" class="hidden border-t border-borderSubtle px-4 py-3 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="syncStatusText" class="text-[11px] text-gray-400">Saved locally on this device</span>
           <div class="flex items-center gap-2">
-            <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-gray-300 text-xs font-semibold transition active:scale-95">
-              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Export JSON
-            </button>
-            <label for="importJsonInput" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-gray-300 text-xs font-semibold transition active:scale-95">
-              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
+            <button id="exportJsonBtn" class="px-2.5 py-1 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-[11px] font-semibold text-gray-300">Export JSON</button>
+            <label class="px-2.5 py-1 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-[11px] font-semibold text-gray-300 cursor-pointer">
               Import JSON
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
             </label>
-            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
           </div>
         </div>
-        <!-- History List Container -->
-        <div id="historyList" class="space-y-2.5"></div>
+        <div id="historyList" class="space-y-2 max-h-96 overflow-y-auto"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Sticky Bottom Rest Timer Bar -->
+  <!-- Sticky Bottom Rest Timer -->
   <div class="fixed bottom-0 inset-x-0 z-30 bg-[#0f1115]/95 backdrop-blur-md border-t border-borderSubtle">
-    <div class="max-w-3xl mx-auto px-4 py-2.5">
-      <!-- Rest Timer Progress Line -->
-      <div class="w-full h-1 bg-surface rounded-full overflow-hidden mb-2">
-        <div id="restProgressBar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 100%"></div>
+    <div id="restProgressBar" class="h-0.5 bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5">
+        <button data-rest="60" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">60s</button>
+        <button data-rest="90" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">90s</button>
+        <button data-rest="120" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">120s</button>
       </div>
-
-      <div class="flex items-center justify-between gap-2 sm:gap-4">
-        <!-- Preset Buttons -->
-        <div class="flex items-center gap-1.5">
-          <button data-preset="60" class="rest-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 transition active:scale-95">60s</button>
-          <button data-preset="90" class="rest-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 transition active:scale-95">90s</button>
-          <button data-preset="120" class="rest-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 transition active:scale-95">120s</button>
+      <div class="flex items-center gap-2">
+        <div class="text-right leading-none pr-1">
+          <div class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Rest</div>
+          <div id="restTimerDisplay" class="text-base font-extrabold tabular-nums text-white">01:30</div>
         </div>
-
-        <!-- Timer Display & Controls -->
-        <div class="flex items-center gap-2">
-          <div class="text-right">
-            <div class="text-[9px] uppercase tracking-wider text-gray-400 font-semibold leading-none">Rest</div>
-            <div id="restTimerDisplay" class="font-mono text-lg font-bold text-white leading-tight">01:30</div>
-          </div>
-          <button id="restToggleBtn" aria-label="Start or pause rest timer" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0f1115] flex items-center justify-center transition active:scale-95">
-            <svg id="restPlayIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="restPauseIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          </button>
-          <button id="restResetBtn" aria-label="Reset rest timer" class="w-9 h-9 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 flex items-center justify-center transition active:scale-95">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hypertrophy Tips Modal -->
-  <div id="tipsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-surface border border-borderSubtle rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-white">Hypertrophy Tips</h3>
-        </div>
-        <button id="closeTipsBtn" class="w-8 h-8 rounded-lg bg-bgBase hover:bg-surfaceHover text-gray-400 hover:text-white flex items-center justify-center transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button id="restToggleBtn" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0f1115] flex items-center justify-center transition">
+          <svg id="restPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="restResetBtn" class="w-9 h-9 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
-
-      <div class="space-y-3 text-sm">
-        <div class="p-3.5 rounded-xl bg-bgBase border border-borderSubtle">
-          <h4 class="font-semibold text-emerald-400 mb-1">1. Own the 3-Second Eccentric</h4>
-          <p class="text-gray-300 text-xs leading-relaxed">With lighter dumbbells (20–30 lb), lowering slowly for 3 full seconds on RDLs, dips, pull-ups, and curls multiplies mechanical tension and triggers growth without needing heavier plates.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-bgBase border border-borderSubtle">
-          <h4 class="font-semibold text-emerald-400 mb-1">2. Maximize Single-Limb Leverage</h4>
-          <p class="text-gray-300 text-xs leading-relaxed">A 30 lb dumbbell feels heavy when all load sits on one leg or one arm. Push single-leg RDLs, split squats, and braced rows to 1–2 reps shy of failure.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-bgBase border border-borderSubtle">
-          <h4 class="font-semibold text-emerald-400 mb-1">3. Hydration &amp; Electrolytes</h4>
-          <p class="text-gray-300 text-xs leading-relaxed">High-tension supersets deplete fluids fast. Sip water with electrolytes (sodium/potassium/magnesium) before and during your session to prevent cramps and keep your pump strong.</p>
-        </div>
-      </div>
-
-      <button id="closeTipsConfirmBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0f1115] font-bold text-sm transition active:scale-95">
-        Got It
-      </button>
     </div>
   </div>
 
-  <!-- Confirmation / Reset Modal (Replaces alert/confirm) -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-sm bg-surface border border-borderSubtle rounded-2xl p-5 shadow-2xl space-y-4">
-      <h3 id="confirmTitle" class="text-base font-bold text-white">Reset Day?</h3>
-      <p id="confirmMessage" class="text-xs text-gray-300 leading-relaxed">This will clear all checked sets for the current day so you can start fresh next session.</p>
-      <div class="flex items-center gap-2.5 pt-1">
-        <button id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-gray-300 font-semibold text-sm transition">Cancel</button>
-        <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0f1115] font-bold text-sm transition">Confirm</button>
+  <!-- Tips Modal -->
+  <div id="tipsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Light-DB Hypertrophy Rules</h3>
+        <button id="closeTipsBtn" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
+      <ul class="text-xs text-gray-300 space-y-2 list-disc pl-4 leading-relaxed">
+        <li><strong class="text-white">3–4s Eccentrics:</strong> Lower every rep slowly so 20–30 lb DBs create high mechanical tension without heavy weight.</li>
+        <li><strong class="text-white">1.5 Reps &amp; Pauses:</strong> Pause 1 second at the stretch position on squats, RDLs, rows, and dips.</li>
+        <li><strong class="text-white">Near Failure:</strong> Push working sets to 0–2 reps in reserve (RIR) since light loads recruit high-threshold fibers late in the set.</li>
+        <li><strong class="text-white">Superset Flow:</strong> Pair A1/A2 and B1/B2 back-to-back to finish the entire session under 30 minutes.</li>
+      </ul>
     </div>
   </div>
 
-  <!-- Subtle Toast Notification -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-emerald-500 text-[#0f1115] text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
-    Workout Logged!
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-emerald-500 text-[#0f1115] text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+    Saved!
   </div>
 
-  <script>
-    // =========================================================================
-    // 2. STATE & PERSISTENCE (Cloud Firestore + Offline Fallback)
-    // =========================================================================
-    const STORAGE_KEY = 'hypertrophy_30min_state_v1';
+  <!-- App Logic + Firebase Sync (All-in-One Module) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    let appState = {
-      activeDayId: 'day1',
-      autoRest: true,
-      restPreset: 90,
-      logs: {},      // { [exerciseId]: [ { completed: bool, reps: string, note: string }, ... ] }
-      history: [],   // [ { id, dayId, dayLabel, dayTitle, date, completedSets, totalSets, prCount, prs: [] } ]
-      prs: {}        // { [exerciseId]: { maxReps: number, maxWeight: number, bestLabel: string } }
+    // Your Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCDCqGbvacyJkNwUhFlrl54sIeOebbEeRU",
+      authDomain: "workout-app1-9c5cb.firebaseapp.com",
+      projectId: "workout-app1-9c5cb",
+      storageBucket: "workout-app1-9c5cb.firebasestorage.app",
+      messagingSenderId: "1035072450570",
+      appId: "1:1035072450570:web:611f6caf1cb13b7cf6eff3"
     };
 
-    // Embed a dynamic PWA Web App Manifest via Blob URL
-    (function attachInlineManifest() {
-      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230f1115'/%3E%3Cpath d='M105 32L51 105h42l-9 55 57-73H99l6-55z' fill='%2310b981'/%3E%3C/svg%3E";
-      const manifest = {
-        name: '30-Min Hypertrophy Tracker',
-        short_name: '30-Min Hyp',
-        description: '4-day 30-minute hypertrophy split with timers, PR tracking, and cloud sync.',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0f1115',
-        theme_color: '#10b981',
-        icons: [
-          { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-      try {
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.getElementById('pwaManifestLink');
-        if (link) link.href = URL.createObjectURL(blob);
-      } catch (e) {
-        console.warn('Manifest attach skipped:', e);
-      }
-    })();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-    function ensureLogsShape() {
-      WORKOUT_DAYS.forEach(day => {
-        day.exercises.forEach(ex => {
-          if (!Array.isArray(appState.logs[ex.id]) || appState.logs[ex.id].length !== ex.sets) {
-            appState.logs[ex.id] = Array.from({ length: ex.sets }, () => ({
-              completed: false,
-              reps: '',
-              note: ''
-            }));
-          }
-        });
-      });
-      if (!appState.prs) appState.prs = {};
-      if (!Array.isArray(appState.history)) appState.history = [];
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = { ...appState, ...parsed };
-        }
-      } catch (e) {
-        console.warn('Could not load saved state:', e);
-      }
-      ensureLogsShape();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Could not save state:', e);
-      }
-      if (typeof window.__syncToCloud === 'function') {
-        window.__syncToCloud(appState);
-      }
-    }
-
-    // Helper: parse numeric reps and weight from user input strings
-    function parseMaxNumber(str) {
-      if (!str) return 0;
-      const matches = String(str).match(/\d+(\.\d+)?/g);
-      if (!matches) return 0;
-      return Math.max(...matches.map(Number));
-    }
-
-    function parseWeightFromNote(note) {
-      if (!note) return 0;
-      const match = String(note).match(/(\d+(\.\d+)?)\s*(lb|lbs|kg)?/i);
-      return match ? Number(match[1]) : 0;
-    }
+    // 4-Day 30-Min Hypertrophy Program
+    const WORKOUT_DAYS = [
+      {
+        id: 'day1',
+        short: 'Day 1',
+        label: 'Lower A',
+        focus: 'Glutes & Hamstrings',
+        title: 'Posterior Chain + Core',
+        exercises: [
+          { id: 'd1_e1', superset: 'A1', name: 'Steel Mace Offset RDL', equipment: '20 lb Mace', sets: 4, reps: '12/side', tempo: '3-1-1-0', note: 'Slow hinge, feel hamstring stretch; swap hands at 2 sets.' },
+          { id: 'd1_e2', superset: 'A2', name: 'Single-Leg Glute Bridge', equipment: 'BW + 30 lb DB', sets: 4, reps: '12/side', tempo: '2-2-1-0', note: 'Pause 2s at top, squeeze glute hard.' },
+          { id: 'd1_e3', superset: 'B1', name: 'DB Staggered-Stance RDL', equipment: '2× 20 lb DB', sets: 3, reps: '12/side', tempo: '3-1-1-0', note: 'Back toe light for balance, bias front leg.' },
+          { id: 'd1_e4', superset: 'B2', name: 'Hanging Knee / Leg Raise', equipment: 'Pull-up Bar', sets: 3, reps: '12–15', tempo: '2-1-1-1', note: 'Curl pelvis up, no swinging.' },
+          { id: 'd1_e5', superset: 'C', name: 'Mace 360s (Finisher)', equipment: '20 lb Mace', sets: 3, reps: '10/side', tempo: 'Controlled', note: 'Brace core and keep ribs down.' }
         ]
       },
       {
         id: 'day2',
-        shortLabel: 'Day 2',
-        subLabel: 'Push + Arms',
-        title: 'Upper Push & Arms',
-        focus: 'Chest, Shoulders, Triceps, Biceps',
+        short: 'Day 2',
+        label: 'Upper A',
+        focus: 'Chest, Back & Arms',
+        title: 'Push / Pull Density',
         exercises: [
-          {
-            id: 'd2_e1',
-            name: 'Weighted/Deficit Push-Up Variation',
-            equipment: 'Bodyweight / Push-ups',
-            target: '4 sets × 10-20',
-            cue: 'pause at bottom',
-            badge: null,
-            sets: 4,
-            defaultReps: '12-15'
-          },
-          {
-            id: 'd2_e2',
-            name: 'Dips',
-            equipment: 'Dip Bar',
-            target: '4 sets × 8-15',
-            cue: 'slight forward lean, 3s descent',
-            badge: null,
-            sets: 4,
-            defaultReps: '8-15'
-          },
-          {
-            id: 'd2_e3',
-            name: 'DB Lateral Raises',
-            equipment: '2x 20 lb DBs',
-            target: '4 sets × 15-20',
-            cue: 'strict, slight lean, constant tension',
-            badge: 'Superset A1',
-            sets: 4,
-            defaultReps: '15-20'
-          },
-          {
-            id: 'd2_e4',
-            name: 'Overhead DB Triceps Extension',
-            equipment: '1x 30 lb DB (two hands)',
-            target: '3 sets × 12-15',
-            cue: 'deep stretch',
-            badge: 'Superset A2',
-            sets: 3,
-            defaultReps: '12-15'
-          },
-          {
-            id: 'd2_e5',
-            name: 'DB Hammer or Supinating Curls',
-            equipment: '2x 20 lb DBs',
-            target: '3 sets × 12-15',
-            cue: '1.5 reps or slow negatives',
-            badge: 'Finisher',
-            sets: 3,
-            defaultReps: '12-15'
-          }
+          { id: 'd2_e1', superset: 'A1', name: 'Weighted / Slow-Eccentric Dips', equipment: 'Dip Bar', sets: 4, reps: '8–12', tempo: '3-1-1-0', note: 'Lean slightly forward for chest stretch.' },
+          { id: 'd2_e2', superset: 'A2', name: 'Pull-Ups (Pronated)', equipment: 'Pull-up Bar', sets: 4, reps: '6–10', tempo: '3-1-1-0', note: 'Full dead hang at bottom, chest toward bar.' },
+          { id: 'd2_e3', superset: 'B1', name: 'DB Floor Press (1.5 Reps)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'Lower, press halfway, lower, full press = 1 rep.' },
+          { id: 'd2_e4', superset: 'B2', name: 'Single-Arm DB Row', equipment: '1× 30 lb DB', sets: 3, reps: '12–15/side', tempo: '2-1-1-1', note: 'Pause 1s at top, pull elbow to hip.' },
+          { id: 'd2_e5', superset: 'C', name: 'DB Hammer Curls', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-0-1-0', note: 'Strict elbows pinned to sides.' }
         ]
       },
       {
         id: 'day3',
-        shortLabel: 'Day 3',
-        subLabel: 'Post + Back',
-        title: 'Posterior Chain + Back/Rear Delts',
-        focus: 'Legs, Back & Rear Delts',
+        short: 'Day 3',
+        label: 'Lower B',
+        focus: 'Quads & Calves',
+        title: 'Quad Tension + Stability',
         exercises: [
-          {
-            id: 'd3_e1',
-            name: 'Single-Leg Hip Thrust / Elevated Split Squat',
-            equipment: '1x 30 lb DB goblet/front-racked',
-            target: '4 sets × 8-12/leg',
-            cue: 'drive through heel',
-            badge: null,
-            sets: 4,
-            defaultReps: '8-12'
-          },
-          {
-            id: 'd3_e2',
-            name: 'Pull-Ups',
-            equipment: 'Pull-up Bar',
-            target: '4 sets × 6-12',
-            cue: 'strict, dead hang to chin over bar',
-            badge: null,
-            sets: 4,
-            defaultReps: '6-12'
-          },
-          {
-            id: 'd3_e3',
-            name: 'Single-Arm DB Row',
-            equipment: '1x 30 lb DB (braced)',
-            target: '3 sets × 10-12/side',
-            cue: 'pull elbow to hip',
-            badge: 'Superset A1',
-            sets: 3,
-            defaultReps: '10-12'
-          },
-          {
-            id: 'd3_e4',
-            name: 'Steel Mace Barbarian Squat / Pendulum Press',
-            equipment: '20 lb Steel Mace',
-            target: '3 sets × 8/side',
-            cue: 'upper-back & shoulder stability',
-            badge: 'Superset A2',
-            sets: 3,
-            defaultReps: '8/side'
-          },
-          {
-            id: 'd3_e5',
-            name: 'Bent-Over Rear Delt Flyes',
-            equipment: '2x 20 lb DBs',
-            target: '3 sets × 15-20',
-            cue: 'pinkies slightly out',
-            badge: 'Finisher',
-            sets: 3,
-            defaultReps: '15-20'
-          }
+          { id: 'd3_e1', superset: 'A1', name: 'Bulgarian Split Squat', equipment: '2× 20 lb DB', sets: 4, reps: '10–12/side', tempo: '3-1-1-0', note: 'Keep torso upright to bias quads.' },
+          { id: 'd3_e2', superset: 'A2', name: 'Goblet Squat (Heels Elevated)', equipment: '1× 30 lb DB', sets: 4, reps: '15', tempo: '3-2-1-0', note: '2s pause in the hole, nonstop tension.' },
+          { id: 'd3_e3', superset: 'B1', name: 'Mace Offset Reverse Lunge', equipment: '20 lb Mace', sets: 3, reps: '10/side', tempo: '2-1-1-0', note: 'Hold mace across front rack, resist rotation.' },
+          { id: 'd3_e4', superset: 'B2', name: 'Single-Leg Calf Raise', equipment: '1× 30 lb DB', sets: 3, reps: '15–20/side', tempo: '3-2-1-1', note: 'Deep bottom stretch for 2s every rep.' },
+          { id: 'd3_e5', superset: 'C', name: 'Wall Sit Hold', equipment: 'BW + 30 lb DB', sets: 2, reps: '45–60s', tempo: 'Iso', note: 'Quads parallel to floor.' }
         ]
       },
       {
         id: 'day4',
-        shortLabel: 'Day 4',
-        subLabel: 'Pump + Core',
-        title: 'Upper Pump & Core',
-        focus: 'Arms, Shoulders, Back',
+        short: 'Day 4',
+        label: 'Upper B',
+        focus: 'Shoulders, Upper Back & Arms',
+        title: 'Delts + Chin-Up Focus',
         exercises: [
-          {
-            id: 'd4_e1',
-            name: 'Chin-Ups (Supinated Grip)',
-            equipment: 'Pull-up Bar',
-            target: '4 sets × 6-12',
-            cue: 'biceps emphasis, slow lower',
-            badge: null,
-            sets: 4,
-            defaultReps: '6-12'
-          },
-          {
-            id: 'd4_e2',
-            name: 'Pike Push-Ups or Elevated Pike Push-Ups',
-            equipment: 'Bodyweight',
-            target: '4 sets × 8-12',
-            cue: 'anterior/medial delts',
-            badge: null,
-            sets: 4,
-            defaultReps: '8-12'
-          },
-          {
-            id: 'd4_e3',
-            name: 'Incline/Strict DB Curls',
-            equipment: '2x 20 lb DBs',
-            target: '4 sets × 10-15',
-            cue: 'elbows pinned',
-            badge: 'Superset A1',
-            sets: 4,
-            defaultReps: '10-15'
-          },
-          {
-            id: 'd4_e4',
-            name: 'Dip Bar Triceps Extensions / Bench Dips',
-            equipment: 'Dip Bar',
-            target: '3 sets × 12-15',
-            cue: 'full lockout',
-            badge: 'Superset A2',
-            sets: 3,
-            defaultReps: '12-15'
-          },
-          {
-            id: 'd4_e5',
-            name: 'Ab Wheel / Push-Up Plank Walkouts + Hollow Holds',
-            equipment: 'Bodyweight',
-            target: '3 rounds',
-            cue: 'posterior pelvic tilt',
-            badge: 'Finisher',
-            sets: 3,
-            defaultReps: '1 round'
-          }
+          { id: 'd4_e1', superset: 'A1', name: 'Chin-Ups (Supinated)', equipment: 'Pull-up Bar', sets: 4, reps: '6–10', tempo: '3-1-1-0', note: 'Great bicep + lower lat overload.' },
+          { id: 'd4_e2', superset: 'A2', name: 'DB Arnold Press', equipment: '2× 20 lb DB', sets: 4, reps: '10–12', tempo: '3-1-1-0', note: 'Control rotation down to chin height.' },
+          { id: 'd4_e3', superset: 'B1', name: 'DB Lateral Raise (Leaning / Strict)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'If too heavy, do strict partial-range tempo reps.' },
+          { id: 'd4_e4', superset: 'B2', name: 'Rear Delt Bent-Over Fly', equipment: '2× 20 lb DB', sets: 3, reps: '15', tempo: '2-1-1-1', note: 'Pause briefly at the top.' },
+          { id: 'd4_e5', superset: 'C', name: 'DB Overhead Tricep Ext.', equipment: '1× 30 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'Deep stretch behind head.' }
         ]
       }
     ];
 
-    // =========================================================================
-    // 2. STATE & PERSISTENCE (localStorage)
-    // =========================================================================
-    const STORAGE_KEY = 'hypertrophy_30min_state_v1';
-
-    let appState = {
-      activeDayId: 'day1',
-      autoRest: true,
-      restPreset: 90,
-      logs: {},      // { [exerciseId]: [ { completed: bool, reps: string, note: string }, ... ] }
-      history: []    // [ { id, dayId, dayTitle, date, completedSets, totalSets } ]
+    const STORAGE_KEY = 'hyp30_state_v2';
+    const DEFAULT_STATE = {
+      activeDay: 'day1',
+      checks: {},     // { "d1_e1_0": true }
+      notes: {},      // { "d1_e1": "felt strong" }
+      history: [],    // [ { id, date, dayId, dayTitle, setsDone, setsTotal, notesSnapshot } ]
+      updatedAt: 0
     };
 
-    function loadState() {
+    let state = loadLocalState();
+    let currentUser = null;
+    let unsubscribeCloud = null;
+    let isApplyingCloudUpdate = false;
+
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = { ...appState, ...parsed };
-        }
-      } catch (e) {
-        console.warn('Could not load saved state:', e);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
       }
-      // Ensure all exercise logs exist with correct length
-      WORKOUT_DAYS.forEach(day => {
-        day.exercises.forEach(ex => {
-          if (!Array.isArray(appState.logs[ex.id]) || appState.logs[ex.id].length !== ex.sets) {
-            appState.logs[ex.id] = Array.from({ length: ex.sets }, () => ({
-              completed: false,
-              reps: '',
-              note: ''
-            }));
-          }
-        });
-      });
     }
 
     function saveState() {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (currentUser && !isApplyingCloudUpdate) {
+        pushToCloud();
+      }
+    }
+
+    async function pushToCloud() {
+      if (!currentUser) return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Could not save state:', e);
+        setSyncUI('syncing');
+        const ref = doc(db, 'users', currentUser.uid, 'workouts', 'state');
+        await setDoc(ref, state, { merge: true });
+        setSyncUI('synced');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        setSyncUI('error');
       }
     }
 
-    // =========================================================================
-    // 3. WEB AUDIO API CHIME (for Rest & Session Timers)
-    // =========================================================================
-    let audioCtx = null;
-    function playChime() {
+    function setSyncUI(status) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('authBtnLabel');
+      const statusText = document.getElementById('syncStatusText');
+
+      if (!currentUser) {
+        dot.className = 'w-2 h-2 rounded-full bg-gray-500';
+        label.textContent = 'Sign in to Sync';
+        statusText.textContent = 'Saved locally on this device';
+        return;
+      }
+
+      const shortName = currentUser.displayName ? currentUser.displayName.split(' ')[0] : 'Synced';
+      if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = 'Syncing...';
+        statusText.textContent = 'Syncing to Firebase cloud...';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        label.textContent = `${shortName} (Err)`;
+        statusText.textContent = 'Cloud sync error — check Firestore Rules';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = `${shortName} • Synced`;
+        statusText.textContent = `Cloud sync active (${currentUser.email || 'Google'})`;
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (unsubscribeCloud) {
+        unsubscribeCloud();
+        unsubscribeCloud = null;
+      }
+
+      if (!user) {
+        setSyncUI('local');
+        return;
+      }
+
+      setSyncUI('syncing');
+      const ref = doc(db, 'users', user.uid, 'workouts', 'state');
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const now = audioCtx.currentTime;
-        // Play a clean two-note emerald chime
-        [880, 1174.66].forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.14);
-          gain.gain.setValueAtTime(0.001, now + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 0.48);
-        });
-      } catch (e) {
-        // Ignore audio errors on restricted browsers
-      }
-    }
-
-    // =========================================================================
-    // 4. TIMERS (30:00 Session & Rest Timer)
-    // =========================================================================
-    // Session Timer (30:00)
-    const SESSION_DEFAULT = 30 * 60;
-    let sessionRemaining = SESSION_DEFAULT;
-    let sessionInterval = null;
-
-    const sessionTimerDisplay = document.getElementById('sessionTimerDisplay');
-    const sessionToggleBtn = document.getElementById('sessionToggleBtn');
-    const sessionPlayIcon = document.getElementById('sessionPlayIcon');
-    const sessionPauseIcon = document.getElementById('sessionPauseIcon');
-    const sessionResetBtn = document.getElementById('sessionResetBtn');
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateSessionUI() {
-      sessionTimerDisplay.textContent = formatTime(sessionRemaining);
-      const running = sessionInterval !== null;
-      sessionPlayIcon.classList.toggle('hidden', running);
-      sessionPauseIcon.classList.toggle('hidden', !running);
-      if (sessionRemaining === 0) {
-        sessionTimerDisplay.classList.add('text-emerald-400');
-      } else {
-        sessionTimerDisplay.classList.remove('text-emerald-400');
-      }
-    }
-
-    function toggleSessionTimer() {
-      if (sessionInterval) {
-        clearInterval(sessionInterval);
-        sessionInterval = null;
-      } else {
-        if (sessionRemaining <= 0) sessionRemaining = SESSION_DEFAULT;
-        sessionInterval = setInterval(() => {
-          sessionRemaining--;
-          if (sessionRemaining <= 0) {
-            sessionRemaining = 0;
-            clearInterval(sessionInterval);
-            sessionInterval = null;
-            playChime();
-            showToast('30:00 Session Complete!');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const remote = snap.data();
+          if ((remote.updatedAt || 0) >= (state.updatedAt || 0)) {
+            isApplyingCloudUpdate = true;
+            state = { ...structuredClone(DEFAULT_STATE), ...remote };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            isApplyingCloudUpdate = false;
+          } else {
+            await setDoc(ref, state, { merge: true });
           }
-          updateSessionUI();
-        }, 1000);
-      }
-      updateSessionUI();
-    }
-
-    function resetSessionTimer() {
-      clearInterval(sessionInterval);
-      sessionInterval = null;
-      sessionRemaining = SESSION_DEFAULT;
-      updateSessionUI();
-    }
-
-    sessionToggleBtn.addEventListener('click', toggleSessionTimer);
-    sessionResetBtn.addEventListener('click', resetSessionTimer);
-
-    // Rest Timer
-    let restTotal = appState.restPreset || 90;
-    let restRemaining = restTotal;
-    let restInterval = null;
-
-    const restTimerDisplay = document.getElementById('restTimerDisplay');
-    const restProgressBar = document.getElementById('restProgressBar');
-    const restToggleBtn = document.getElementById('restToggleBtn');
-    const restPlayIcon = document.getElementById('restPlayIcon');
-    const restPauseIcon = document.getElementById('restPauseIcon');
-    const restResetBtn = document.getElementById('restResetBtn');
-    const presetButtons = document.querySelectorAll('.rest-preset-btn');
-
-    function updateRestUI() {
-      restTimerDisplay.textContent = formatTime(restRemaining);
-      const pct = restTotal > 0 ? (restRemaining / restTotal) * 100 : 0;
-      restProgressBar.style.width = `${pct}%`;
-      const running = restInterval !== null;
-      restPlayIcon.classList.toggle('hidden', running);
-      restPauseIcon.classList.toggle('hidden', !running);
-
-      presetButtons.forEach(btn => {
-        const val = Number(btn.dataset.preset);
-        if (val === restTotal) {
-          btn.className = 'rest-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 transition active:scale-95';
         } else {
-          btn.className = 'rest-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 transition active:scale-95';
+          await setDoc(ref, state, { merge: true });
         }
-      });
-    }
+        setSyncUI('synced');
 
-    function startRestTimer(auto = false) {
-      if (auto) {
-        clearInterval(restInterval);
-        restInterval = null;
-        restRemaining = restTotal;
-      }
-      if (restRemaining <= 0) restRemaining = restTotal;
-      if (!restInterval) {
-        restInterval = setInterval(() => {
-          restRemaining--;
-          if (restRemaining <= 0) {
-            restRemaining = 0;
-            clearInterval(restInterval);
-            restInterval = null;
-            playChime();
-            showToast('Rest Complete — Hit Next Set!');
+        unsubscribeCloud = onSnapshot(ref, (docSnap) => {
+          if (!docSnap.exists()) return;
+          const remote = docSnap.data();
+          if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
+            isApplyingCloudUpdate = true;
+            state = { ...structuredClone(DEFAULT_STATE), ...remote };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            isApplyingCloudUpdate = false;
           }
-          updateRestUI();
-        }, 1000);
+          setSyncUI('synced');
+        });
+      } catch (err) {
+        console.error('Firebase init sync error:', err);
+        setSyncUI('error');
       }
-      updateRestUI();
-    }
-
-    function toggleRestTimer() {
-      if (restInterval) {
-        clearInterval(restInterval);
-        restInterval = null;
-        updateRestUI();
-      } else {
-        startRestTimer(false);
-      }
-    }
-
-    function resetRestTimer() {
-      clearInterval(restInterval);
-      restInterval = null;
-      restRemaining = restTotal;
-      updateRestUI();
-    }
-
-    presetButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        restTotal = Number(btn.dataset.preset);
-        appState.restPreset = restTotal;
-        saveState();
-        resetRestTimer();
-      });
     });
 
-    restToggleBtn.addEventListener('click', toggleRestTimer);
-    restResetBtn.addEventListener('click', resetRestTimer);
+    document.getElementById('authBtn').addEventListener('click', async () => {
+      if (currentUser) {
+        if (confirm('Sign out of Google sync on this device?')) {
+          await signOut(auth);
+          showToast('Signed out');
+        }
+      } else {
+        try {
+          await signInWithPopup(auth, provider);
+          showToast('Signed in & synced!');
+        } catch (err) {
+          console.error('Auth error:', err);
+          showToast('Sign-in failed');
+        }
+      }
+    });
 
-    // =========================================================================
-    // 5. UI RENDERING
-    // =========================================================================
-    const dayTabsEl = document.getElementById('dayTabs');
-    const dayBadgeEl = document.getElementById('dayBadge');
-    const dayFocusBadgeEl = document.getElementById('dayFocusBadge');
-    const dayTitleEl = document.getElementById('dayTitle');
-    const exercisesContainer = document.getElementById('exercisesContainer');
-    const topProgressBar = document.getElementById('topProgressBar');
-    const progressPercentText = document.getElementById('progressPercentText');
-    const progressCountText = document.getElementById('progressCountText');
-    const progressRingPath = document.getElementById('progressRingPath');
-    const autoRestToggle = document.getElementById('autoRestToggle');
-    const historyCountBadge = document.getElementById('historyCountBadge');
-    const historyContent = document.getElementById('historyContent');
-    const historyList = document.getElementById('historyList');
-    function getActiveDay() {
-      return WORKOUT_DAYS.find(d => d.id === appState.activeDayId) || WORKOUT_DAYS[0];
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
     }
 
-    function renderTabs() {
-      dayTabsEl.innerHTML = WORKOUT_DAYS.map(day => {
-        const isActive = day.id === appState.activeDayId;
+    // Rendering
+    function getActiveDayObj() {
+      return WORKOUT_DAYS.find(d => d.id === state.activeDay) || WORKOUT_DAYS[0];
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = WORKOUT_DAYS.map(day => {
+        const isActive = day.id === state.activeDay;
         return `
-          <button
-            role="tab"
-            aria-selected="${isActive}"
-            data-day-id="${day.id}"
-            class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border transition active:scale-95 ${
-              isActive
-                ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-400 shadow-sm'
-                : 'bg-surface border-borderSubtle text-gray-400 hover:bg-surfaceHover hover:text-gray-200'
-            }"
-          >
-            <span class="text-xs font-bold leading-tight">${day.shortLabel}</span>
-            <span class="text-[10px] font-medium opacity-80 truncate max-w-full px-1 mt-0.5">${day.subLabel}</span>
+          <button data-day="${day.id}" class="day-tab px-2 py-2.5 rounded-xl border text-center transition ${
+            isActive
+              ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
+              : 'bg-surface border-borderSubtle text-gray-400 hover:bg-surfaceHover hover:text-gray-200'
+          }">
+            <div class="text-xs font-extrabold">${day.short}</div>
+            <div class="text-[10px] opacity-80 truncate">${day.label}</div>
           </button>
         `;
       }).join('');
 
-      dayTabsEl.querySelectorAll('button').forEach(btn => {
+      container.querySelectorAll('.day-tab').forEach(btn => {
         btn.addEventListener('click', () => {
-          appState.activeDayId = btn.dataset.dayId;
+          state.activeDay = btn.dataset.day;
           saveState();
-          renderTabs();
-          renderDay();
+          renderAll();
         });
       });
     }
 
-    function updateProgress() {
-      const day = getActiveDay();
-      let completed = 0;
-      let total = 0;
-      day.exercises.forEach(ex => {
-        const sets = appState.logs[ex.id] || [];
-        total += sets.length;
-        completed += sets.filter(s => s.completed).length;
-      });
-      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
-      topProgressBar.style.width = `${pct}%`;
-      progressPercentText.textContent = `${pct}%`;
-      progressCountText.textContent = `(${completed}/${total} sets)`;
-      progressRingPath.setAttribute('stroke-dasharray', `${pct}, 100`);
-    }
+    function renderSummaryAndExercises() {
+      const day = getActiveDayObj();
+      document.getElementById('dayBadge').textContent = day.short;
+      document.getElementById('dayFocus').textContent = day.focus;
+      document.getElementById('dayTitle').textContent = day.title;
 
-    function renderDay() {
-      const day = getActiveDay();
-      dayBadgeEl.textContent = day.shortLabel;
-      dayFocusBadgeEl.textContent = day.focus;
-      dayTitleEl.textContent = day.title;
+      let totalSets = 0;
+      let doneSets = 0;
 
-      exercisesContainer.innerHTML = day.exercises.map((ex, idx) => {
-        const sets = appState.logs[ex.id] || [];
-        const doneCount = sets.filter(s => s.completed).length;
-        const allDone = doneCount === sets.length;
-
-        const badgeHTML = ex.badge
-          ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
-              ex.badge.includes('Superset')
-                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-            }">${ex.badge}</span>`
-          : '';
-
-        const setRowsHTML = sets.map((setLog, sIdx) => `
-          <div class="grid grid-cols-[36px_1fr_1.1fr_44px] gap-2 items-center py-1.5 px-2 rounded-xl transition ${
-            setLog.completed ? 'bg-emerald-500/10 border border-emerald-500/20' : 'bg-bgBase/70 border border-borderSubtle/60'
-          }">
-            <div class="text-center text-xs font-bold ${setLog.completed ? 'text-emerald-400' : 'text-gray-400'}">
-              ${sIdx + 1}
-            </div>
-            <input
-              type="text"
-              inputmode="decimal"
-              data-ex="${ex.id}"
-              data-set="${sIdx}"
-              data-field="reps"
-              value="${escapeAttr(setLog.reps)}"
-              placeholder="${escapeAttr(ex.defaultReps)}"
-              aria-label="Reps for set ${sIdx + 1}"
-              class="w-full bg-surface border border-borderSubtle focus:border-emerald-500 focus:outline-none rounded-lg px-2.5 py-2 text-xs text-white placeholder-gray-500 transition"
-            />
-            <input
-              type="text"
-              data-ex="${ex.id}"
-              data-set="${sIdx}"
-              data-field="note"
-              value="${escapeAttr(setLog.note)}"
-              placeholder="Weight / notes"
-              aria-label="Weight or notes for set ${sIdx + 1}"
-              class="w-full bg-surface border border-borderSubtle focus:border-emerald-500 focus:outline-none rounded-lg px-2.5 py-2 text-xs text-white placeholder-gray-500 transition"
-            />
-            <button
-              type="button"
-              data-ex="${ex.id}"
-              data-set="${sIdx}"
-              aria-label="Mark set ${sIdx + 1} complete"
-              class="set-check-btn w-10 h-9 rounded-lg flex items-center justify-center transition active:scale-90 ${
-                setLog.completed
-                  ? 'bg-emerald-500 text-[#0f1115] shadow-md shadow-emerald-500/20'
-                  : 'bg-surface border border-borderSubtle text-gray-500 hover:border-emerald-500/50 hover:text-emerald-400'
-              }"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
+      const listEl = document.getElementById('exercisesList');
+      listEl.innerHTML = day.exercises.map(ex => {
+        totalSets += ex.sets;
+        let checksHtml = '';
+        for (let i = 0; i < ex.sets; i++) {
+          const key = `${ex.id}_${i}`;
+          const checked = Boolean(state.checks[key]);
+          if (checked) doneSets++;
+          checksHtml += `
+            <button data-check="${key}" class="set-btn w-10 h-10 rounded-xl border flex flex-col items-center justify-center transition ${
+              checked
+                ? 'bg-emerald-500 border-emerald-400 text-[#0f1115]'
+                : 'bg-bgBase border-borderSubtle text-gray-400 hover:border-emerald-500/40'
+            }">
+              <span class="text-[10px] font-bold leading-none">S${i + 1}</span>
+              ${checked ? '<svg class="w-3.5 h-3.5 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>' : ''}
             </button>
-          </div>
-        `).join('');
+          `;
+        }
 
+        const savedNote = state.notes[ex.id] || '';
         return `
-          <article class="bg-surface border ${allDone ? 'border-emerald-500/40' : 'border-borderSubtle'} rounded-2xl p-4 transition-colors">
-            <!-- Card Header -->
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="space-y-1.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-bold text-gray-500">#${idx + 1}</span>
-                  ${badgeHTML}
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-bgBase text-gray-300 border border-borderSubtle">${ex.equipment}</span>
+          <article class="bg-surface border border-borderSubtle rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold">${ex.superset}</span>
+                  <span class="text-[11px] text-gray-400 font-medium">${ex.equipment}</span>
                 </div>
-                <h3 class="text-base font-bold text-white leading-snug">${ex.name}</h3>
-                <div class="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs">
-                  <span class="text-emerald-400 font-semibold">${ex.target}</span>
-                  <span class="text-gray-400 italic">Cue: ${ex.cue}</span>
-                </div>
+                <h3 class="text-sm font-bold text-white leading-snug">${ex.name}</h3>
               </div>
-              <span class="text-xs font-bold px-2 py-1 rounded-lg bg-bgBase border border-borderSubtle shrink-0 ${allDone ? 'text-emerald-400 border-emerald-500/30' : 'text-gray-400'}">
-                ${doneCount}/${sets.length}
-              </span>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-extrabold text-emerald-400">${ex.sets} × ${ex.reps}</div>
+                <div class="text-[10px] text-gray-400">Tempo ${ex.tempo}</div>
+              </div>
             </div>
 
-            <!-- Column Labels -->
-            <div class="grid grid-cols-[36px_1fr_1.1fr_44px] gap-2 px-2 mb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
-              <div class="text-center">Set</div>
-              <div>Reps</div>
-              <div>Weight / Note</div>
-              <div class="text-center">Done</div>
-            </div>
+            <p class="text-[11px] text-gray-400 leading-relaxed">${ex.note}</p>
 
-            <!-- Set Rows -->
-            <div class="space-y-2">
-              ${setRowsHTML}
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <div class="flex items-center gap-2">${checksHtml}</div>
+              <input data-note="${ex.id}" type="text" value="${escapeHtml(savedNote)}" placeholder="Notes / weight / reps..." class="note-input flex-1 min-w-[140px] bg-bgBase border border-borderSubtle rounded-lg px-2.5 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-500/60" />
             </div>
           </article>
         `;
       }).join('');
 
-      // Attach listeners for inputs
-      exercisesContainer.querySelectorAll('input').forEach(input => {
-        input.addEventListener('input', e => {
-          const { ex, set, field } = e.target.dataset;
-          appState.logs[ex][Number(set)][field] = e.target.value;
-          saveState();
-        });
-      });
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+      document.getElementById('completionPct').textContent = `${pct}%`;
+      document.getElementById('completionCount').textContent = `(${doneSets}/${totalSets} sets)`;
+      document.getElementById('progressRing').setAttribute('stroke-dasharray', `${pct}, 100`);
 
-      // Attach listeners for checkmark buttons
-      exercisesContainer.querySelectorAll('.set-check-btn').forEach(btn => {
+      listEl.querySelectorAll('.set-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const exId = btn.dataset.ex;
-          const setIdx = Number(btn.dataset.set);
-          const current = appState.logs[exId][setIdx].completed;
-          appState.logs[exId][setIdx].completed = !current;
+          const key = btn.dataset.check;
+          const next = !state.checks[key];
+          if (next) state.checks[key] = true;
+          else delete state.checks[key];
           saveState();
-
-          if (!current && appState.autoRest) {
+          renderSummaryAndExercises();
+          if (next && document.getElementById('autoRestToggle').checked) {
             startRestTimer(true);
           }
-          renderDay();
         });
       });
 
-      updateProgress();
+      listEl.querySelectorAll('.note-input').forEach(input => {
+        input.addEventListener('change', () => {
+          const id = input.dataset.note;
+          state.notes[id] = input.value.trim();
+          saveState();
+        });
+      });
     }
 
     function renderHistory() {
-      historyCountBadge.textContent = appState.history.length;
-      if (appState.history.length === 0) {
-        historyList.innerHTML = `<p class="text-xs text-gray-500 text-center py-2">No workouts logged yet. Tap "Finish &amp; Log Workout" after your session.</p>`;
+      const history = Array.isArray(state.history) ? state.history : [];
+      document.getElementById('historyCount').textContent = history.length;
+      const list = document.getElementById('historyList');
+      if (!history.length) {
+        list.innerHTML = `<p class="text-xs text-gray-500 py-2 text-center">No logged workouts yet. Tap "Finish &amp; Log Workout" when done.</p>`;
         return;
       }
 
-      historyList.innerHTML = appState.history.map(item => {
-        const prBadges = Array.isArray(item.prs) && item.prs.length > 0
-          ? `<div class="flex flex-wrap gap-1.5 mt-2">
-               ${item.prs.map(pr => `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">★ PR: ${escapeAttr(pr)}</span>`).join('')}
-             </div>`
-          : '';
+      list.innerHTML = history.slice().reverse().map(entry => {
+        const dt = new Date(entry.date).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         return `
-          <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle">
-            <div class="flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-white truncate">${item.dayLabel}: ${item.dayTitle}</div>
-                <div class="text-[11px] text-gray-400 mt-0.5">${item.date}</div>
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 shrink-0">
-                ${item.completedSets}/${item.totalSets} sets
-              </span>
+          <div class="bg-bgBase border border-borderSubtle rounded-xl p-3 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-white">${escapeHtml(entry.dayTitle)}</div>
+              <div class="text-[11px] text-gray-400">${dt}</div>
             </div>
-            ${prBadges}
+            <div class="text-right">
+              <div class="text-xs font-extrabold text-emerald-400">${entry.setsDone}/${entry.setsTotal} sets</div>
+            </div>
           </div>
         `;
       }).join('');
     }
-    // Finish & Log Workout (with PR Detection)
+
+    function renderAll() {
+      renderDayTabs();
+      renderSummaryAndExercises();
+      renderHistory();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    // Actions
     document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
-      const day = getActiveDay();
-      let completedSets = 0;
-      let totalSets = 0;
-      const newPrs = [];
-
+      const day = getActiveDayObj();
+      let setsTotal = 0;
+      let setsDone = 0;
       day.exercises.forEach(ex => {
-        const sets = appState.logs[ex.id] || [];
-        totalSets += sets.length;
-        let sessionBestReps = 0;
-        let sessionBestWeight = 0;
-
-        sets.forEach(s => {
-          if (s.completed) {
-            completedSets++;
-            sessionBestReps = Math.max(sessionBestReps, parseMaxNumber(s.reps));
-            sessionBestWeight = Math.max(sessionBestWeight, parseWeightFromNote(s.note));
-          }
-        });
-
-        const prevPr = appState.prs[ex.id] || { maxReps: 0, maxWeight: 0 };
-        const beatWeight = sessionBestWeight > prevPr.maxWeight && sessionBestWeight > 0;
-        const beatReps = sessionBestReps > prevPr.maxReps && sessionBestReps > 0;
-
-        if (beatWeight || beatReps) {
-          appState.prs[ex.id] = {
-            maxReps: Math.max(prevPr.maxReps, sessionBestReps),
-            maxWeight: Math.max(prevPr.maxWeight, sessionBestWeight)
-          };
-          const detail = beatWeight ? `${ex.name} (${sessionBestWeight} lb)` : `${ex.name} (${sessionBestReps} reps)`;
-          newPrs.push(detail);
+        setsTotal += ex.sets;
+        for (let i = 0; i < ex.sets; i++) {
+          if (state.checks[`${ex.id}_${i}`]) setsDone++;
         }
       });
 
-      if (completedSets === 0) {
-        showToast('Check off at least 1 set first!');
+      if (setsDone === 0) {
+        showToast('Check off at least 1 set first');
         return;
       }
-      const now = new Date();
-      const dateStr = now.toLocaleDateString(undefined, {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit'
-      });
-      appState.history.unshift({
-        id: Date.now(),
+
+      state.history.push({
+        id: 'log_' + Date.now(),
+        date: new Date().toISOString(),
         dayId: day.id,
-        dayLabel: day.shortLabel,
-        dayTitle: day.title,
-        date: dateStr,
-        completedSets,
-        totalSets,
-        prs: newPrs
+        dayTitle: `${day.short}: ${day.title}`,
+        setsDone,
+        setsTotal
       });
       saveState();
       renderHistory();
-      playChime();
-      showToast(newPrs.length > 0 ? `${day.shortLabel} Logged — ${newPrs.length} New PR!` : `${day.shortLabel} Logged! Great work.`);
+      showToast('Workout logged!');
     });
 
-    // Export JSON Backup
+    document.getElementById('resetDayBtn').addEventListener('click', () => {
+      if (!confirm('Clear all checked sets for this day?')) return;
+      const day = getActiveDayObj();
+      day.exercises.forEach(ex => {
+        for (let i = 0; i < ex.sets; i++) {
+          delete state.checks[`${ex.id}_${i}`];
+        }
+      });
+      saveState();
+      renderSummaryAndExercises();
+      showToast('Day checks cleared');
+    });
+
+    document.getElementById('historyToggleBtn').addEventListener('click', () => {
+      const panel = document.getElementById('historyPanel');
+      const chev = document.getElementById('historyChevron');
+      panel.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    });
+
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      try {
-        const payload = JSON.stringify({
-          exportedAt: new Date().toISOString(),
-          version: 1,
-          state: appState
-        }, null, 2);
-        const blob = new Blob([payload], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `30min-hypertrophy-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Backup JSON exported!');
-      } catch (e) {
-        showToast('Export failed.');
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `workout-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    // Import JSON Backup
-    document.getElementById('importJsonInput').addEventListener('change', e => {
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(ev.target.result || '{}'));
-          const incoming = parsed.state || parsed;
-          if (!incoming || typeof incoming !== 'object') throw new Error('Invalid file');
-          appState = { ...appState, ...incoming };
-          ensureLogsShape();
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
           saveState();
-          renderTabs();
-          renderDay();
-          renderHistory();
-          showToast('Workout backup restored!');
-        } catch (err) {
-          showToast('Invalid JSON backup file.');
-        } finally {
-          e.target.value = '';
+          renderAll();
+          showToast('Backup imported!');
+        } catch {
+          showToast('Invalid JSON file');
         }
       };
       reader.readAsText(file);
     });
-    ['closeTipsBtn', 'closeTipsConfirmBtn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => {
-        tipsModal.classList.add('hidden');
-        tipsModal.classList.remove('flex');
-      });
+
+    // Tips Modal
+    const tipsModal = document.getElementById('tipsModal');
+    document.getElementById('tipsBtn').addEventListener('click', () => {
+      tipsModal.classList.remove('hidden');
+      tipsModal.classList.add('flex');
     });
-    tipsModal.addEventListener('click', e => {
+    document.getElementById('closeTipsBtn').addEventListener('click', () => {
+      tipsModal.classList.add('hidden');
+      tipsModal.classList.remove('flex');
+    });
+    tipsModal.addEventListener('click', (e) => {
       if (e.target === tipsModal) {
         tipsModal.classList.add('hidden');
         tipsModal.classList.remove('flex');
       }
     });
 
-    // Confirm Modal
-    const confirmModal = document.getElementById('confirmModal');
-    const confirmOkBtn = document.getElementById('confirmOkBtn');
-    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
-    let confirmCallback = null;
-
-    function openConfirm(title, message, onOk) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = message;
-      confirmCallback = onOk;
-      confirmModal.classList.remove('hidden');
-      confirmModal.classList.add('flex');
+    // Session Timer (30:00)
+    let sessionSec = 1800;
+    let sessionInterval = null;
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
-    function closeConfirm() {
-      confirmModal.classList.add('hidden');
-      confirmModal.classList.remove('flex');
-      confirmCallback = null;
+    function updateSessionUI() {
+      document.getElementById('sessionTimerDisplay').textContent = formatMMSS(sessionSec);
+      const icon = document.getElementById('sessionPlayIcon');
+      icon.innerHTML = sessionInterval
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<path d="M8 5v14l11-7z"/>';
     }
-    confirmCancelBtn.addEventListener('click', closeConfirm);
-    confirmOkBtn.addEventListener('click', () => {
-      if (confirmCallback) confirmCallback();
-      closeConfirm();
-    });
-
-    // Toast
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    // Auto-Rest Toggle
-    autoRestToggle.addEventListener('change', e => {
-      appState.autoRest = e.target.checked;
-      saveState();
-    });
-
-    // Finish & Log Workout
-    document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
-      const day = getActiveDay();
-      let completedSets = 0;
-      let totalSets = 0;
-      day.exercises.forEach(ex => {
-        const sets = appState.logs[ex.id] || [];
-        totalSets += sets.length;
-        completedSets += sets.filter(s => s.completed).length;
-      });
-      if (completedSets === 0) {
-        showToast('Check off at least 1 set first!');
-        return;
+    document.getElementById('sessionToggleBtn').addEventListener('click', () => {
+      if (sessionInterval) {
+        clearInterval(sessionInterval);
+        sessionInterval = null;
+      } else {
+        sessionInterval = setInterval(() => {
+          if (sessionSec > 0) sessionSec--;
+          else {
+            clearInterval(sessionInterval);
+            sessionInterval = null;
+            showToast('30:00 session complete!');
+          }
+          updateSessionUI();
+        }, 1000);
       }
-      const now = new Date();
-      const dateStr = now.toLocaleDateString(undefined, {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit'
-      });
-      appState.history.unshift({
-        id: Date.now(),
-        dayId: day.id,
-        dayLabel: day.shortLabel,
-        dayTitle: day.title,
-        date: dateStr,
-        completedSets,
-        totalSets
-      });
-      saveState();
-      renderHistory();
-      playChime();
-      showToast(`${day.shortLabel} Logged! Great work.`);
+      updateSessionUI();
+    });
+    document.getElementById('sessionResetBtn').addEventListener('click', () => {
+      clearInterval(sessionInterval);
+      sessionInterval = null;
+      sessionSec = 1800;
+      updateSessionUI();
     });
 
-    // Reset Day
-    document.getElementById('resetDayBtn').addEventListener('click', () => {
-      const day = getActiveDay();
-      openConfirm(
-        `Reset ${day.shortLabel}?`,
-        `This clears all checkmarks for "${day.title}" while keeping your rep/weight notes intact.`,
-        () => {
-          day.exercises.forEach(ex => {
-            appState.logs[ex.id] = appState.logs[ex.id].map(s => ({ ...s, completed: false }));
-          });
-          saveState();
-          renderDay();
-          showToast(`${day.shortLabel} reset for next session.`);
+    // Rest Timer
+    let restDuration = 90;
+    let restSec = 90;
+    let restInterval = null;
+    function updateRestUI() {
+      document.getElementById('restTimerDisplay').textContent = formatMMSS(restSec);
+      const pct = restDuration ? (restSec / restDuration) * 100 : 0;
+      document.getElementById('restProgressBar').style.width = `${pct}%`;
+      document.getElementById('restPlayIcon').innerHTML = restInterval
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+
+      document.querySelectorAll('.rest-preset').forEach(btn => {
+        const val = Number(btn.dataset.rest);
+        if (val === restDuration) {
+          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-400 transition';
+        } else {
+          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border border-borderSubtle bg-surface text-gray-400 hover:text-white transition';
         }
-      );
+      });
+    }
+    function startRestTimer(restart = false) {
+      if (restart) {
+        clearInterval(restInterval);
+        restInterval = null;
+        restSec = restDuration;
+      }
+      if (restInterval) {
+        clearInterval(restInterval);
+        restInterval = null;
+      } else {
+        restInterval = setInterval(() => {
+          if (restSec > 0) restSec--;
+          else {
+            clearInterval(restInterval);
+            restInterval = null;
+            restSec = restDuration;
+            showToast('Rest complete — next set!');
+          }
+          updateRestUI();
+        }, 1000);
+      }
+      updateRestUI();
+    }
+    document.querySelectorAll('.rest-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        restDuration = Number(btn.dataset.rest);
+        restSec = restDuration;
+        clearInterval(restInterval);
+        restInterval = null;
+        updateRestUI();
+      });
+    });
+    document.getElementById('restToggleBtn').addEventListener('click', () => startRestTimer(false));
+    document.getElementById('restResetBtn').addEventListener('click', () => {
+      clearInterval(restInterval);
+      restInterval = null;
+      restSec = restDuration;
+      updateRestUI();
     });
 
-    // History Accordion Toggle
-    const historyToggleBtn = document.getElementById('historyToggleBtn');
-    const historyChevron = document.getElementById('historyChevron');
-    historyToggleBtn.addEventListener('click', () => {
-      const isHidden = historyContent.classList.contains('hidden');
-      historyContent.classList.toggle('hidden', !isHidden);
-      historyChevron.classList.toggle('rotate-180', isHidden);
-    });
-
-    // =========================================================================
-    // 7. INIT
-    // =========================================================================
-    loadState();
-    autoRestToggle.checked = appState.autoRest;
-    restTotal = appState.restPreset || 90;
-    restRemaining = restTotal;
-    renderTabs();
-    renderDay();
-    renderHistory();
+    // Init
     updateSessionUI();
     updateRestUI();
-
-    // Expose hook so Cloud Firestore module can push remote updates cleanly
-    window.__applyCloudState = function(remote) {
-      if (!remote || typeof remote !== 'object') return;
-      appState = { ...appState, ...remote };
-      ensureLogsShape();
-      autoRestToggle.checked = Boolean(appState.autoRest);
-      renderTabs();
-      renderDay();
-      renderHistory();
-    };
-  </script>
-
-  <!-- Firebase Cloud Firestore Sync Module (Cross-Device Sync) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const syncDot = document.getElementById('syncStatusDot');
-    const syncText = document.getElementById('syncStatusText');
-
-    function setSyncStatus(mode, label) {
-      if (!syncDot || !syncText) return;
-      syncText.textContent = label;
-      syncDot.className = 'w-2 h-2 rounded-full ' + (
-        mode === 'online' ? 'bg-emerald-500' :
-        mode === 'syncing' ? 'bg-amber-400 animate-pulse' :
-        'bg-gray-500'
-      );
-    }
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hypertrophy-30min';
-    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-
-    if (!rawConfig) {
-      setSyncStatus('offline', 'Local backup active (no cloud config)');
-    } else {
-      try {
-        const firebaseConfig = JSON.parse(rawConfig);
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        setSyncStatus('syncing', 'Connecting cloud sync…');
-
-        // RULE 3: Authenticate BEFORE any Firestore queries
-        let userCred;
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          userCred = await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          userCred = await signInAnonymously(auth);
-        }
-
-        const user = userCred?.user || auth.currentUser;
-        if (!user) {
-          setSyncStatus('offline', 'Local mode (auth unavailable)');
-        } else {
-          // RULE 1: Strict private user path
-          const stateDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'workoutState', 'main');
-          let isApplyingRemote = false;
-
-          // Push local updates to Firestore
-          window.__syncToCloud = async (stateSnapshot) => {
-            if (isApplyingRemote || !user) return;
-            try {
-              setSyncStatus('syncing', 'Syncing…');
-              await setDoc(stateDocRef, {
-                ...stateSnapshot,
-                updatedAt: Date.now()
-              });
-              setSyncStatus('online', 'Synced across devices');
-            } catch (err) {
-              console.warn('Cloud sync write error:', err);
-              setSyncStatus('offline', 'Offline (saved locally)');
-            }
-          };
-
-          // Listen for updates from phone / PC / iPad
-          onSnapshot(
-            stateDocRef,
-            (snap) => {
-              if (snap.exists()) {
-                isApplyingRemote = true;
-                window.__applyCloudState?.(snap.data());
-                isApplyingRemote = false;
-              }
-              setSyncStatus('online', 'Synced across devices');
-            },
-            (err) => {
-              console.warn('Cloud sync read error:', err);
-              setSyncStatus('offline', 'Offline (saved locally)');
-            }
-          );
-        }
-      } catch (e) {
-        console.warn('Cloud sync init failed:', e);
-        setSyncStatus('offline', 'Offline (saved locally)');
-      }
-    }
+    renderAll();
   </script>
 </body>
 </html>
