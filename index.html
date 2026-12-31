@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>30-Min Hypertrophy Tracker</title>
-  <meta name="theme-color" content="#0f1115" />
+  <title>Garage Ripper — 30-Min Hypertrophy</title>
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="30-Min Hyp" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1115'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Cpath d='M70 22L34 70h28l-6 36 38-48H66l4-36z' fill='%2310b981'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f1115'/%3E%3Cpath d='M70 22L34 70h28l-6 36 38-48H66l4-36z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-title" content="Garage Ripper" />
+  <link rel="apple-touch-icon" href="icon.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif']
+          },
           colors: {
-            bgBase: '#0f1115',
-            surface: '#171a21',
-            surfaceHover: '#1f242e',
-            borderSubtle: '#262c38',
-            accent: '#10b981',
-            accentDark: '#059669'
+            carbon: '#09090b',
+            charcoal: '#121215',
+            charcoalHover: '#1a1a1f',
+            razor: '#27272a',
+            cyanGlow: '#22d3ee',
+            cyanCore: '#06b6d4',
+            amberHot: '#f59e0b'
           }
         }
       }
@@ -37,139 +40,182 @@
 
   <style>
     body {
-      background-color: #0f1115;
-      color: #f3f4f6;
+      background-color: #09090b;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(6, 182, 212, 0.12), transparent 60%),
+        linear-gradient(180deg, #09090b 0%, #0b0b0e 100%);
+      color: #fafafa;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .gr-card {
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.96) 0%, rgba(16, 16, 19, 0.98) 100%);
+      border: 1px solid #27272a;
+      box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gr-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+    .gr-bar {
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .cyan-glow {
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 22px -6px rgba(6, 182, 212, 0.45);
+    }
+    .carbon-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-32 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen pb-32 antialiased carbon-grid selection:bg-cyan-500/30 selection:text-cyan-100">
 
   <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-30 bg-[#0f1115]/95 backdrop-blur-md border-b border-borderSubtle">
+  <header class="sticky top-0 z-30 gr-bar border-b border-razor">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Custom Angular GR Emblem (Speed Chevron / Piston Style) -->
+        <div class="w-10 h-10 rounded-xl bg-charcoal border border-cyan-500/40 flex items-center justify-center shrink-0 cyan-glow">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 14 L32 4 L54 14 L58 38 L32 60 L6 38 Z" fill="#09090b" stroke="#06b6d4" stroke-width="2.6"/>
+            <path d="M15 18 L32 10 L49 18" stroke="#f59e0b" stroke-width="2" stroke-linecap="square" stroke-opacity="0.85"/>
+            <path d="M18 32 L26 24 L32 30 L38 24 L46 32" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="square" stroke-opacity="0.28"/>
+            <text x="32" y="42" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#fafafa" letter-spacing="-1.5">GR</text>
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-extrabold tracking-tight text-white truncate">30-Min Hypertrophy</h1>
-          <p class="text-[11px] text-gray-400 truncate">4-Day Split • Mace, DB &amp; BW</p>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-lg font-bold tracking-tight text-white uppercase leading-none truncate">Garage Ripper</h1>
+            <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/35 text-[9px] font-bold tracking-widest text-cyan-300 uppercase">V2</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 tracking-wide truncate mt-0.5">30-Min Hypertrophy • 4-Day Split</p>
         </div>
       </div>
 
-      <!-- Session Timer -->
-      <div class="flex items-center gap-1.5 bg-surface border border-borderSubtle rounded-xl px-2.5 py-1.5 shrink-0">
+      <!-- 30:00 Session Timer (Amber active highlight) -->
+      <div class="flex items-center gap-1.5 bg-charcoal border border-razor rounded-xl px-2.5 py-1.5 shrink-0">
         <div class="text-right leading-none pr-1">
-          <div class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Session</div>
-          <div id="sessionTimerDisplay" class="text-sm font-bold tabular-nums text-white">30:00</div>
+          <div class="text-[9px] font-bold uppercase tracking-widest text-zinc-500">Session</div>
+          <div id="sessionTimerDisplay" class="font-display text-sm font-bold tabular text-amber-400">30:00</div>
         </div>
-        <button id="sessionToggleBtn" class="w-7 h-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#0f1115] flex items-center justify-center transition" title="Start / Pause Session">
+        <button id="sessionToggleBtn" class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-carbon flex items-center justify-center transition" title="Start / Pause Session">
           <svg id="sessionPlayIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <button id="sessionResetBtn" class="w-7 h-7 rounded-lg bg-surfaceHover hover:bg-gray-700 text-gray-300 flex items-center justify-center transition" title="Reset Session Timer">
+        <button id="sessionResetBtn" class="w-7 h-7 rounded-lg bg-charcoalHover hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition" title="Reset Session Timer">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Sync & Equipment Bar -->
+    <!-- Equipment Strip + Actions -->
     <div class="max-w-3xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
-        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">20 lb Mace</span>
-        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">Pull-up &amp; Dip Bar</span>
-        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">1× 30 lb DB</span>
-        <span class="px-2 py-0.5 rounded-md bg-surface border border-borderSubtle text-gray-300 whitespace-nowrap">2× 20 lb DB</span>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[10px] font-semibold">
+        <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 whitespace-nowrap">2× 40 lb DB</span>
+        <span class="px-2 py-0.5 rounded bg-charcoal border border-razor text-zinc-300 whitespace-nowrap">1× 30 lb DB</span>
+        <span class="px-2 py-0.5 rounded bg-charcoal border border-razor text-zinc-300 whitespace-nowrap">2× 20 lb DB</span>
+        <span class="px-2 py-0.5 rounded bg-charcoal border border-razor text-zinc-300 whitespace-nowrap">20 lb Mace</span>
+        <span class="px-2 py-0.5 rounded bg-charcoal border border-razor text-zinc-300 whitespace-nowrap">Pull-up &amp; Dip Bar</span>
+        <span class="px-2 py-0.5 rounded bg-charcoal border border-razor text-zinc-300 whitespace-nowrap">Bodyweight</span>
       </div>
 
       <div class="flex items-center gap-2 ml-auto">
-        <button id="tipsBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold transition">
-          Tips
+        <button id="tipsBtn" class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-charcoalHover border border-razor text-zinc-300 hover:text-cyan-300 text-[11px] font-semibold transition">
+          Rules
         </button>
-        <button id="authBtn" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-200 text-[11px] font-semibold flex items-center gap-1.5 transition">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-gray-500"></span>
-          <span id="authBtnLabel">Sign in to Sync</span>
-        </button>
+        <div class="px-2.5 py-1 rounded-lg bg-charcoal border border-razor text-zinc-200 text-[11px] font-semibold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>Local</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main App Container -->
+  <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
-    <!-- Day Selector Tabs -->
-    <div id="dayTabs" class="grid grid-cols-4 gap-2"></div>
+    <!-- Segmented Day Selector Bar -->
+    <div id="dayTabs" class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-charcoal border border-razor"></div>
 
-    <!-- Active Day Summary Card -->
-    <section class="bg-surface border border-borderSubtle rounded-2xl p-4 flex items-center justify-between gap-4">
+    <!-- Active Day Summary -->
+    <section class="gr-card rounded-2xl p-4 flex items-center justify-between gap-4 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 via-sky-400 to-amber-500"></div>
       <div class="min-w-0">
         <div class="flex items-center gap-2 mb-1">
-          <span id="dayBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">Day 1</span>
-          <span id="dayFocus" class="text-xs text-gray-400 truncate">Glutes &amp; Hamstrings</span>
+          <span id="dayBadge" class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold uppercase tracking-widest">Day 1</span>
+          <span id="dayFocus" class="text-xs text-zinc-400 truncate">Posterior Chain</span>
         </div>
-        <h2 id="dayTitle" class="text-lg font-extrabold text-white tracking-tight truncate">Posterior Chain + Core</h2>
+        <h2 id="dayTitle" class="font-display text-xl font-bold text-white tracking-tight truncate">Posterior Chain + Core</h2>
       </div>
       <div class="flex items-center gap-3 shrink-0">
         <div class="text-right">
-          <div class="text-[11px] text-gray-400 font-medium">Completion</div>
-          <div class="text-sm font-bold text-white"><span id="completionPct" class="text-emerald-400">0%</span> <span id="completionCount" class="text-xs font-normal text-gray-400">(0/0 sets)</span></div>
+          <div class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Done</div>
+          <div class="font-display text-sm font-bold text-white tabular"><span id="completionPct" class="text-cyan-400">0%</span> <span id="completionCount" class="text-xs font-medium text-zinc-400">(0/0)</span></div>
         </div>
-        <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
-          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#262c38" stroke-width="3.2"/>
-          <path id="progressRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0, 100"/>
+        <svg class="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#27272a" stroke-width="3.2"/>
+          <path id="progressRing" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0, 100"/>
         </svg>
       </div>
     </section>
 
-    <!-- Controls Bar -->
-    <div class="flex items-center justify-between text-xs px-1">
-      <span class="text-gray-400">Tap any set circle to log &amp; track progress</span>
-      <label class="flex items-center gap-2 cursor-pointer select-none">
-        <span class="text-gray-300 font-medium">Auto-start rest timer</span>
+    <!-- Quick Hint & Auto-Rest Toggle -->
+    <div class="flex items-center justify-between text-xs px-1 gap-2">
+      <span class="text-zinc-400">Tap set circle to log • <strong class="text-cyan-400">+</strong> adds extra sets</span>
+      <label class="flex items-center gap-2 cursor-pointer select-none shrink-0">
+        <span class="text-zinc-300 font-medium">Auto-rest</span>
         <input id="autoRestToggle" type="checkbox" class="sr-only peer" checked />
-        <div class="w-9 h-5 bg-surface border border-borderSubtle rounded-full peer peer-checked:bg-emerald-500 relative transition">
+        <div class="w-9 h-5 bg-charcoal border border-razor rounded-full peer peer-checked:bg-cyan-500 peer-checked:border-cyan-400 relative transition">
           <div class="w-3.5 h-3.5 bg-white rounded-full absolute top-0.5 left-0.5 transition peer-checked:translate-x-4"></div>
         </div>
       </label>
     </div>
 
-    <!-- Exercise Cards Container -->
+    <!-- Exercise Cards -->
     <div id="exercisesList" class="space-y-3"></div>
+
+    <!-- Add Exercise Trigger -->
+    <button id="openAddExerciseBtn" class="w-full py-3.5 px-4 rounded-xl bg-charcoal hover:bg-charcoalHover border border-dashed border-cyan-500/45 hover:border-cyan-400 text-cyan-300 font-display font-bold text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      + Add Exercise (68 Built-In)
+    </button>
 
     <!-- Primary Actions -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-      <button id="finishWorkoutBtn" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#0f1115] font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/10">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+      <button id="finishWorkoutBtn" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-[0.99] text-carbon font-display font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6L9 17l-5-5"/></svg>
         Finish &amp; Log Workout
       </button>
-      <button id="resetDayBtn" class="w-full py-3.5 px-4 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
+      <button id="resetDayBtn" class="w-full py-3.5 px-4 rounded-xl bg-charcoal hover:bg-charcoalHover border border-razor text-zinc-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         Reset Day Checks
       </button>
     </div>
 
     <!-- Workout History Accordion -->
-    <section class="bg-surface border border-borderSubtle rounded-2xl overflow-hidden">
-      <button id="historyToggleBtn" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-surfaceHover/60 transition">
+    <section class="gr-card rounded-2xl overflow-hidden">
+      <button id="historyToggleBtn" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-charcoalHover/70 transition">
         <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span class="font-bold text-sm text-white">Workout History</span>
-          <span id="historyCount" class="px-1.5 py-0.5 rounded-full bg-bgBase border border-borderSubtle text-[11px] font-semibold text-gray-300">0</span>
+          <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="font-display font-bold text-sm text-white">Workout History</span>
+          <span id="historyCount" class="px-1.5 py-0.5 rounded bg-carbon border border-razor text-[11px] font-bold text-zinc-300 tabular">0</span>
         </div>
-        <svg id="historyChevron" class="w-4 h-4 text-gray-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg id="historyChevron" class="w-4 h-4 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
 
-      <div id="historyPanel" class="hidden border-t border-borderSubtle px-4 py-3 space-y-3">
+      <div id="historyPanel" class="hidden border-t border-razor px-4 py-3 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span id="syncStatusText" class="text-[11px] text-gray-400">Saved locally on this device</span>
+          <span class="text-[11px] text-zinc-400">Stored locally on device (localStorage)</span>
           <div class="flex items-center gap-2">
-            <button id="exportJsonBtn" class="px-2.5 py-1 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-[11px] font-semibold text-gray-300">Export JSON</button>
-            <label class="px-2.5 py-1 rounded-lg bg-bgBase hover:bg-surfaceHover border border-borderSubtle text-[11px] font-semibold text-gray-300 cursor-pointer">
+            <button id="exportJsonBtn" class="px-2.5 py-1 rounded-lg bg-carbon hover:bg-charcoalHover border border-razor text-[11px] font-semibold text-zinc-300 transition">Export JSON</button>
+            <label class="px-2.5 py-1 rounded-lg bg-carbon hover:bg-charcoalHover border border-razor text-[11px] font-semibold text-zinc-300 cursor-pointer transition">
               Import JSON
               <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
             </label>
@@ -182,84 +228,107 @@
   </main>
 
   <!-- Sticky Bottom Rest Timer -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-[#0f1115]/95 backdrop-blur-md border-t border-borderSubtle">
-    <div id="restProgressBar" class="h-0.5 bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+  <div class="fixed bottom-0 inset-x-0 z-30 gr-bar border-t border-razor">
+    <div id="restProgressBar" class="h-[2px] bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-300" style="width: 100%"></div>
     <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-1.5">
-        <button data-rest="60" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">60s</button>
-        <button data-rest="90" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">90s</button>
-        <button data-rest="120" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border transition">120s</button>
+        <button data-rest="60" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border transition">60s</button>
+        <button data-rest="90" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border transition">90s</button>
+        <button data-rest="120" class="rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border transition">120s</button>
       </div>
       <div class="flex items-center gap-2">
         <div class="text-right leading-none pr-1">
-          <div class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Rest</div>
-          <div id="restTimerDisplay" class="text-base font-extrabold tabular-nums text-white">01:30</div>
+          <div class="text-[9px] font-bold uppercase tracking-widest text-zinc-500">Rest</div>
+          <div id="restTimerDisplay" class="font-display text-base font-bold tabular text-white">01:30</div>
         </div>
-        <button id="restToggleBtn" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0f1115] flex items-center justify-center transition">
+        <button id="restToggleBtn" class="w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-carbon flex items-center justify-center transition">
           <svg id="restPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <button id="restResetBtn" class="w-9 h-9 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle text-gray-300 flex items-center justify-center transition">
+        <button id="restResetBtn" class="w-9 h-9 rounded-xl bg-charcoal hover:bg-charcoalHover border border-razor text-zinc-300 flex items-center justify-center transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Tips Modal -->
-  <div id="tipsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-md w-full p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-white">Light-DB Hypertrophy Rules</h3>
-        <button id="closeTipsBtn" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+  <!-- Add Exercise Modal -->
+  <div id="addExerciseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="gr-card rounded-t-2xl sm:rounded-2xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-razor flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-bold text-white uppercase tracking-tight">Add Exercise</h3>
+          <p class="text-[11px] text-zinc-400">Type to autocomplete from your gear library or enter custom</p>
+        </div>
+        <button id="closeAddModalBtn" class="text-zinc-400 hover:text-white text-2xl leading-none px-1">&times;</button>
       </div>
-      <ul class="text-xs text-gray-300 space-y-2 list-disc pl-4 leading-relaxed">
-        <li><strong class="text-white">3–4s Eccentrics:</strong> Lower every rep slowly so 20–30 lb DBs create high mechanical tension without heavy weight.</li>
-        <li><strong class="text-white">1.5 Reps &amp; Pauses:</strong> Pause 1 second at the stretch position on squats, RDLs, rows, and dips.</li>
-        <li><strong class="text-white">Near Failure:</strong> Push working sets to 0–2 reps in reserve (RIR) since light loads recruit high-threshold fibers late in the set.</li>
-        <li><strong class="text-white">Superset Flow:</strong> Pair A1/A2 and B1/B2 back-to-back to finish the entire session under 30 minutes.</li>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Autocomplete / Custom Form -->
+        <div class="bg-carbon border border-razor rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Search or Custom</span>
+            <span class="text-[10px] text-zinc-500">Auto-populates fields</span>
+          </div>
+          <div class="relative">
+            <input id="customExName" type="text" autocomplete="off" placeholder="Start typing (e.g., pull, mace, curl, lunge)..." class="w-full bg-charcoal border border-razor rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400" />
+            <div id="autocompleteDropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-[#141418] border border-cyan-500/45 rounded-xl shadow-2xl max-h-52 overflow-y-auto z-20 divide-y divide-razor"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <input id="customExEquip" type="text" placeholder="Equipment" value="2× 20 lb DB" class="col-span-2 bg-charcoal border border-razor rounded-lg px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400" />
+            <input id="customExSets" type="number" min="1" max="10" value="3" placeholder="Sets" class="bg-charcoal border border-razor rounded-lg px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 tabular" />
+            <input id="customExReps" type="text" value="10–12" placeholder="Reps" class="bg-charcoal border border-razor rounded-lg px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 tabular" />
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="customExWeight" type="text" placeholder="Default wt (lb/BW)" class="w-36 bg-charcoal border border-razor rounded-lg px-2.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-400 tabular" />
+            <button id="addCustomExBtn" class="flex-1 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-carbon font-display font-bold text-xs uppercase tracking-wide transition">
+              + Add to Day
+            </button>
+          </div>
+        </div>
+
+        <!-- Library & Equipment Filter Pills -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Library (<span id="libraryCount" class="tabular">0</span>)</span>
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              <button data-eq="all" class="eq-filter px-2 py-0.5 rounded text-[10px] font-bold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300">All</button>
+              <button data-eq="40" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">40 DB</button>
+              <button data-eq="30" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">30 DB</button>
+              <button data-eq="20 lb DB" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">20 DB</button>
+              <button data-eq="Mace" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">Mace</button>
+              <button data-eq="Bar" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">Bar</button>
+              <button data-eq="Bodyweight" class="eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400">BW</button>
+            </div>
+          </div>
+          <div id="libraryList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules / Tips Modal -->
+  <div id="tipsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="gr-card rounded-2xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-white uppercase tracking-tight">Garage Ripper Rules</h3>
+        <button id="closeTipsBtn" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <ul class="text-xs text-zinc-300 space-y-2.5 list-disc pl-4 leading-relaxed">
+        <li><strong class="text-white">3–4s Eccentrics:</strong> Control every lowering phase to maximize tension with dumbbells and bodyweight.</li>
+        <li><strong class="text-white">Beat the Log:</strong> Use inline weight &amp; rep inputs on every set to add reps or load week over week.</li>
+        <li><strong class="text-white">Near Failure:</strong> Push working sets to 0–2 reps in reserve (RIR).</li>
+        <li><strong class="text-white">Superset Pace:</strong> Alternate A1/A2 and B1/B2 to rip through the session inside 30 minutes.</li>
       </ul>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-emerald-500 text-[#0f1115] text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-cyan-400 text-carbon font-display text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200 -translate-y-2">
     Saved!
   </div>
 
-  <!-- App Logic + Firebase Sync (All-in-One Module) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    // Your Firebase Configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyCDCqGbvacyJkNwUhFlrl54sIeOebbEeRU",
-      authDomain: "workout-app1-9c5cb.firebaseapp.com",
-      projectId: "workout-app1-9c5cb",
-      storageBucket: "workout-app1-9c5cb.firebasestorage.app",
-      messagingSenderId: "1035072450570",
-      appId: "1:1035072450570:web:611f6caf1cb13b7cf6eff3"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    // 4-Day 30-Min Hypertrophy Program
+  <script>
+    // Finalized 4-Day Split
     const WORKOUT_DAYS = [
       {
         id: 'day1',
@@ -268,11 +337,11 @@
         focus: 'Glutes & Hamstrings',
         title: 'Posterior Chain + Core',
         exercises: [
-          { id: 'd1_e1', superset: 'A1', name: 'Steel Mace Offset RDL', equipment: '20 lb Mace', sets: 4, reps: '12/side', tempo: '3-1-1-0', note: 'Slow hinge, feel hamstring stretch; swap hands at 2 sets.' },
-          { id: 'd1_e2', superset: 'A2', name: 'Single-Leg Glute Bridge', equipment: 'BW + 30 lb DB', sets: 4, reps: '12/side', tempo: '2-2-1-0', note: 'Pause 2s at top, squeeze glute hard.' },
-          { id: 'd1_e3', superset: 'B1', name: 'DB Staggered-Stance RDL', equipment: '2× 20 lb DB', sets: 3, reps: '12/side', tempo: '3-1-1-0', note: 'Back toe light for balance, bias front leg.' },
-          { id: 'd1_e4', superset: 'B2', name: 'Hanging Knee / Leg Raise', equipment: 'Pull-up Bar', sets: 3, reps: '12–15', tempo: '2-1-1-1', note: 'Curl pelvis up, no swinging.' },
-          { id: 'd1_e5', superset: 'C', name: 'Mace 360s (Finisher)', equipment: '20 lb Mace', sets: 3, reps: '10/side', tempo: 'Controlled', note: 'Brace core and keep ribs down.' }
+          { id: 'd1_e1', superset: 'A1', name: 'DB Romanian Deadlift', equipment: '2× 40 lb DB', sets: 4, defaultWeight: '80', reps: '10–12', tempo: '3-1-1-0', note: 'Heavy hinge with 40s. Slow lower, 1s stretch pause.' },
+          { id: 'd1_e2', superset: 'A2', name: 'Single-Leg Glute Bridge', equipment: 'BW + 40 lb DB', sets: 4, defaultWeight: '40', reps: '10–12/side', tempo: '2-2-1-0', note: 'Rest a 40 on hip crease, pause 2s at the top.' },
+          { id: 'd1_e3', superset: 'B1', name: 'Steel Mace Offset RDL', equipment: '20 lb Mace', sets: 3, defaultWeight: '20', reps: '12/side', tempo: '3-1-1-0', note: 'Anti-rotation hamstring work; great finisher.' },
+          { id: 'd1_e4', superset: 'B2', name: 'Hanging Knee / Leg Raise', equipment: 'Pull-up Bar', sets: 3, defaultWeight: 'BW', reps: '12–15', tempo: '2-1-1-1', note: 'Curl pelvis up, zero swinging.' },
+          { id: 'd1_e5', superset: 'C', name: 'Mace 360s (Finisher)', equipment: '20 lb Mace', sets: 3, defaultWeight: '20', reps: '10/side', tempo: 'Controlled', note: 'Brace core and keep ribs down.' }
         ]
       },
       {
@@ -282,11 +351,11 @@
         focus: 'Chest, Back & Arms',
         title: 'Push / Pull Density',
         exercises: [
-          { id: 'd2_e1', superset: 'A1', name: 'Weighted / Slow-Eccentric Dips', equipment: 'Dip Bar', sets: 4, reps: '8–12', tempo: '3-1-1-0', note: 'Lean slightly forward for chest stretch.' },
-          { id: 'd2_e2', superset: 'A2', name: 'Pull-Ups (Pronated)', equipment: 'Pull-up Bar', sets: 4, reps: '6–10', tempo: '3-1-1-0', note: 'Full dead hang at bottom, chest toward bar.' },
-          { id: 'd2_e3', superset: 'B1', name: 'DB Floor Press (1.5 Reps)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'Lower, press halfway, lower, full press = 1 rep.' },
-          { id: 'd2_e4', superset: 'B2', name: 'Single-Arm DB Row', equipment: '1× 30 lb DB', sets: 3, reps: '12–15/side', tempo: '2-1-1-1', note: 'Pause 1s at top, pull elbow to hip.' },
-          { id: 'd2_e5', superset: 'C', name: 'DB Hammer Curls', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-0-1-0', note: 'Strict elbows pinned to sides.' }
+          { id: 'd2_e1', superset: 'A1', name: 'Pull-Ups (Pronated)', equipment: 'Pull-up Bar', sets: 4, defaultWeight: 'BW', reps: '6–10', tempo: '3-1-1-0', note: 'Full dead hang at bottom, chest toward bar.' },
+          { id: 'd2_e2', superset: 'A2', name: 'Bodyweight / Slow-Eccentric Dips', equipment: 'Dip Bar', sets: 4, defaultWeight: 'BW', reps: '8–12', tempo: '3-1-1-0', note: 'Slight forward lean for chest tension (unweighted).' },
+          { id: 'd2_e3', superset: 'B1', name: 'DB Floor Press', equipment: '2× 40 lb DB', sets: 3, defaultWeight: '80', reps: '10–12', tempo: '3-1-1-0', note: 'Controlled lower until triceps kiss the floor.' },
+          { id: 'd2_e4', superset: 'B2', name: 'Single-Arm DB Row', equipment: '1× 40 lb DB', sets: 3, defaultWeight: '40', reps: '10–12/side', tempo: '2-1-1-1', note: 'Pause 1s at top, drive elbow to hip.' },
+          { id: 'd2_e5', superset: 'C', name: 'DB Hammer Curls', equipment: '2× 20 lb DB', sets: 3, defaultWeight: '40', reps: '12–15', tempo: '3-0-1-0', note: 'Strict elbows pinned to sides.' }
         ]
       },
       {
@@ -296,170 +365,152 @@
         focus: 'Quads & Calves',
         title: 'Quad Tension + Stability',
         exercises: [
-          { id: 'd3_e1', superset: 'A1', name: 'Bulgarian Split Squat', equipment: '2× 20 lb DB', sets: 4, reps: '10–12/side', tempo: '3-1-1-0', note: 'Keep torso upright to bias quads.' },
-          { id: 'd3_e2', superset: 'A2', name: 'Goblet Squat (Heels Elevated)', equipment: '1× 30 lb DB', sets: 4, reps: '15', tempo: '3-2-1-0', note: '2s pause in the hole, nonstop tension.' },
-          { id: 'd3_e3', superset: 'B1', name: 'Mace Offset Reverse Lunge', equipment: '20 lb Mace', sets: 3, reps: '10/side', tempo: '2-1-1-0', note: 'Hold mace across front rack, resist rotation.' },
-          { id: 'd3_e4', superset: 'B2', name: 'Single-Leg Calf Raise', equipment: '1× 30 lb DB', sets: 3, reps: '15–20/side', tempo: '3-2-1-1', note: 'Deep bottom stretch for 2s every rep.' },
-          { id: 'd3_e5', superset: 'C', name: 'Wall Sit Hold', equipment: 'BW + 30 lb DB', sets: 2, reps: '45–60s', tempo: 'Iso', note: 'Quads parallel to floor.' }
+          { id: 'd3_e1', superset: 'A1', name: 'Bulgarian Split Squat', equipment: '2× 40 lb DB', sets: 4, defaultWeight: '80', reps: '8–10/side', tempo: '3-1-1-0', note: 'Drop to 2× 20 if grip or balance gives out first.' },
+          { id: 'd3_e2', superset: 'A2', name: 'Goblet Squat (Heels Elevated)', equipment: '1× 40 lb DB', sets: 4, defaultWeight: '40', reps: '12–15', tempo: '3-2-1-0', note: '2s pause in the hole for constant quad tension.' },
+          { id: 'd3_e3', superset: 'B1', name: 'Mace Offset Reverse Lunge', equipment: '20 lb Mace', sets: 3, defaultWeight: '20', reps: '10/side', tempo: '2-1-1-0', note: 'Front-rack hold, fight torso rotation.' },
+          { id: 'd3_e4', superset: 'B2', name: 'Single-Leg Calf Raise', equipment: '1× 40 lb DB', sets: 3, defaultWeight: '40', reps: '15/side', tempo: '3-2-1-1', note: 'Full 2s stretch at the bottom of every rep.' },
+          { id: 'd3_e5', superset: 'C', name: 'Mace Barbarian Squats (Finisher)', equipment: '20 lb Mace', sets: 2, defaultWeight: '20', reps: '12', tempo: '3-1-1-0', note: 'Explode out of the hole, brace core hard.' }
         ]
       },
       {
         id: 'day4',
         short: 'Day 4',
         label: 'Upper B',
-        focus: 'Shoulders, Upper Back & Arms',
+        focus: 'Delts, Chin-Ups & Arms',
         title: 'Delts + Chin-Up Focus',
         exercises: [
-          { id: 'd4_e1', superset: 'A1', name: 'Chin-Ups (Supinated)', equipment: 'Pull-up Bar', sets: 4, reps: '6–10', tempo: '3-1-1-0', note: 'Great bicep + lower lat overload.' },
-          { id: 'd4_e2', superset: 'A2', name: 'DB Arnold Press', equipment: '2× 20 lb DB', sets: 4, reps: '10–12', tempo: '3-1-1-0', note: 'Control rotation down to chin height.' },
-          { id: 'd4_e3', superset: 'B1', name: 'DB Lateral Raise (Leaning / Strict)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'If too heavy, do strict partial-range tempo reps.' },
-          { id: 'd4_e4', superset: 'B2', name: 'Rear Delt Bent-Over Fly', equipment: '2× 20 lb DB', sets: 3, reps: '15', tempo: '2-1-1-1', note: 'Pause briefly at the top.' },
-          { id: 'd4_e5', superset: 'C', name: 'DB Overhead Tricep Ext.', equipment: '1× 30 lb DB', sets: 3, reps: '12–15', tempo: '3-1-1-0', note: 'Deep stretch behind head.' }
+          { id: 'd4_e1', superset: 'A1', name: 'Chin-Ups (Supinated)', equipment: 'Pull-up Bar', sets: 4, defaultWeight: 'BW', reps: '6–10', tempo: '3-1-1-0', note: 'Big bicep and lower-lat overload.' },
+          { id: 'd4_e2', superset: 'A2', name: 'DB Arnold Press', equipment: '2× 20 lb DB', sets: 4, defaultWeight: '40', reps: '10–12', tempo: '3-1-1-0', note: 'Control rotation down to chin height.' },
+          { id: 'd4_e3', superset: 'B1', name: 'DB Lateral Raise (Strict)', equipment: '2× 20 lb DB', sets: 3, defaultWeight: '40', reps: '12–15', tempo: '3-1-1-0', note: 'Strict tempo, no shrugging.' },
+          { id: 'd4_e4', superset: 'B2', name: 'Rear Delt Bent-Over Fly', equipment: '2× 20 lb DB', sets: 3, defaultWeight: '40', reps: '15', tempo: '2-1-1-1', note: 'Pause briefly at the top.' },
+          { id: 'd4_e5', superset: 'C', name: 'DB Overhead Tricep Ext.', equipment: '1× 40 lb DB', sets: 3, defaultWeight: '40', reps: '10–12', tempo: '3-1-1-0', note: 'Deep stretch behind head.' }
         ]
       }
     ];
 
-    const STORAGE_KEY = 'hyp30_state_v2';
+    // 68 Equipment-Matched Exercises
+    const EXERCISE_LIBRARY = [
+      // Pull-up Bar & Dip Bar
+      { name: 'Neutral-Grip Pull-Ups', equipment: 'Pull-up Bar', sets: 3, reps: '6–10', defaultWeight: 'BW', note: 'Drive elbows down to ribs.' },
+      { name: 'Wide-Grip Pull-Ups', equipment: 'Pull-up Bar', sets: 3, reps: '6–8', defaultWeight: 'BW', note: 'Upper lat width focus.' },
+      { name: 'Close-Grip Chin-Ups', equipment: 'Pull-up Bar', sets: 3, reps: '8–10', defaultWeight: 'BW', note: 'Heavy bicep peak contraction.' },
+      { name: 'Commando Pull-Ups', equipment: 'Pull-up Bar', sets: 3, reps: '6/side', defaultWeight: 'BW', note: 'Alternate head sides each rep.' },
+      { name: 'Scapular Pull-Ups', equipment: 'Pull-up Bar', sets: 3, reps: '12', defaultWeight: 'BW', note: 'Depress shoulders without bending elbows.' },
+      { name: 'Negative Pull-Ups (5s Lower)', equipment: 'Pull-up Bar', sets: 3, reps: '5', defaultWeight: 'BW', note: 'Jump up, fight gravity for 5 full seconds.' },
+      { name: 'Dead Hang Hold', equipment: 'Pull-up Bar', sets: 3, reps: '45–60s', defaultWeight: 'BW', note: 'Grip strength & shoulder decompression.' },
+      { name: 'Hanging Toes-to-Bar', equipment: 'Pull-up Bar', sets: 3, reps: '8–12', defaultWeight: 'BW', note: 'Strict core control, minimal kip.' },
+      { name: 'Hanging Windshield Wipers', equipment: 'Pull-up Bar', sets: 3, reps: '8/side', defaultWeight: 'BW', note: 'Strict obliques & grip.' },
+      { name: 'L-Sit Hold', equipment: 'Dip Bar', sets: 3, reps: '20–30s', defaultWeight: 'BW', note: 'Press shoulders down, lock knees.' },
+      { name: 'Parallel Bar Knee Raises', equipment: 'Dip Bar', sets: 3, reps: '12–15', defaultWeight: 'BW', note: 'Keep torso tall, tuck hips up.' },
+      { name: 'Tricep-Bias Upright Dips', equipment: 'Dip Bar', sets: 3, reps: '8–12', defaultWeight: 'BW', note: 'Stay vertical to isolate triceps.' },
+      { name: 'Dip Support Hold', equipment: 'Dip Bar', sets: 3, reps: '30–45s', defaultWeight: 'BW', note: 'Lock elbows out, pack shoulders down.' },
+
+      // 2x 40 lb DB / 1x 40 lb DB
+      { name: 'DB Bent-Over Row (Double)', equipment: '2× 40 lb DB', sets: 3, reps: '10–12', defaultWeight: '80', note: 'Flat back, pull both dumbbells to hips.' },
+      { name: 'DB Gorilla Row (Alternating)', equipment: '2× 40 lb DB', sets: 3, reps: '10/side', defaultWeight: '80', note: 'Wide hinge, row one while bracing the other.' },
+      { name: 'DB Standing Overhead Press', equipment: '2× 40 lb DB', sets: 3, reps: '8–10', defaultWeight: '80', note: 'Brace glutes & abs, full lockout.' },
+      { name: 'DB Push Press', equipment: '2× 40 lb DB', sets: 3, reps: '8–10', defaultWeight: '80', note: 'Small leg dip, drive overhead fast.' },
+      { name: 'DB Floor Squeeze Press', equipment: '2× 40 lb DB', sets: 3, reps: '10–12', defaultWeight: '80', note: 'Crush dumbbells together for inner chest.' },
+      { name: 'DB Shrugs (2s Pause)', equipment: '2× 40 lb DB', sets: 3, reps: '15–20', defaultWeight: '80', note: 'Full squeeze at the top.' },
+      { name: 'DB Farmer Carry', equipment: '2× 40 lb DB', sets: 3, reps: '40–60s', defaultWeight: '80', note: 'Tall posture, tight core, slow steps.' },
+      { name: 'DB Front Squat', equipment: '2× 40 lb DB', sets: 3, reps: '10–12', defaultWeight: '80', note: 'Rest heads on front delts, upright torso.' },
+      { name: 'DB Reverse Lunges', equipment: '2× 40 lb DB', sets: 3, reps: '10/side', defaultWeight: '80', note: 'Step back softly, drive through front heel.' },
+      { name: 'DB Walking Lunges', equipment: '2× 40 lb DB', sets: 3, reps: '10/side', defaultWeight: '80', note: 'Control knee touch every step.' },
+      { name: 'DB Step-Ups', equipment: '2× 40 lb DB', sets: 3, reps: '10/side', defaultWeight: '80', note: 'Drive through full foot on box/step.' },
+      { name: 'DB Thruster', equipment: '2× 40 lb DB', sets: 3, reps: '10', defaultWeight: '80', note: 'Squat straight into overhead press.' },
+      { name: 'DB Suitcase Carry', equipment: '1× 40 lb DB', sets: 3, reps: '40s/side', defaultWeight: '40', note: 'Resist leaning toward the loaded side.' },
+      { name: 'DB Sumo Squat', equipment: '1× 40 lb DB', sets: 3, reps: '15', defaultWeight: '40', note: 'Wide stance, glute & adductor focus.' },
+      { name: 'Single-Leg DB RDL', equipment: '1× 40 lb DB', sets: 3, reps: '10/side', defaultWeight: '40', note: 'Square hips, reach back with free leg.' },
+      { name: 'DB Swing (Russian)', equipment: '1× 40 lb DB', sets: 3, reps: '15–20', defaultWeight: '40', note: 'Explosive hip snap, arms stay relaxed.' },
+      { name: 'DB Floor Pullover', equipment: '1× 40 lb DB', sets: 3, reps: '10–12', defaultWeight: '40', note: 'Deep lat stretch overhead.' },
+
+      // 1x 30 lb DB
+      { name: 'Single-Arm DB Floor Press', equipment: '1× 30 lb DB', sets: 3, reps: '12/side', defaultWeight: '30', note: 'Anti-rotation chest & tricep press.' },
+      { name: 'Single-Arm DB Overhead Press', equipment: '1× 30 lb DB', sets: 3, reps: '10/side', defaultWeight: '30', note: 'Core locked tight, press vertically.' },
+      { name: 'DB Goblet Cossack Squat', equipment: '1× 30 lb DB', sets: 3, reps: '8/side', defaultWeight: '30', note: 'Adductor & hip mobility strength.' },
+      { name: 'DB Goblet Curtsy Lunge', equipment: '1× 30 lb DB', sets: 3, reps: '10/side', defaultWeight: '30', note: 'Outer glute focus.' },
+      { name: 'Single-Arm DB Clean & Press', equipment: '1× 30 lb DB', sets: 3, reps: '8/side', defaultWeight: '30', note: 'Explosive hip drive into lockout.' },
+      { name: 'DB Russian Twist', equipment: '1× 30 lb DB', sets: 3, reps: '20 total', defaultWeight: '30', note: 'Controlled torso rotation.' },
+      { name: 'DB Halo (Kneeling or Standing)', equipment: '1× 30 lb DB', sets: 3, reps: '10/side', defaultWeight: '30', note: 'Shoulder mobility & upper back warm-up.' },
+
+      // 2x 20 lb DB
+      { name: 'DB Standing Bicep Curl', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '40', note: 'Supinate pinky hard at the top.' },
+      { name: 'DB Zottman Curl', equipment: '2× 20 lb DB', sets: 3, reps: '10–12', defaultWeight: '40', note: 'Curl up supinated, lower slow pronated.' },
+      { name: 'DB Cross-Body Hammer Curl', equipment: '2× 20 lb DB', sets: 3, reps: '12/side', defaultWeight: '40', note: 'Brachialis & forearm density.' },
+      { name: 'DB Waiter Curl', equipment: '1× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '20', note: 'Cup top head with both palms.' },
+      { name: 'DB Floor Flyes', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '40', note: 'Soft elbow bend, squeeze pecs together.' },
+      { name: 'DB Upright Row', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '40', note: 'Lead with elbows to shoulder height.' },
+      { name: 'DB Front Raise', equipment: '2× 20 lb DB', sets: 3, reps: '12', defaultWeight: '40', note: 'Pause at shoulder height, slow lower.' },
+      { name: 'DB Skull Crushers (Floor)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '40', note: 'Lower beside ears, extend straight up.' },
+      { name: 'DB Tricep Kickback', equipment: '2× 20 lb DB', sets: 3, reps: '15', defaultWeight: '40', note: 'Hold peak lockout for 1s.' },
+      { name: 'DB Tate Press (Floor)', equipment: '2× 20 lb DB', sets: 3, reps: '12–15', defaultWeight: '40', note: 'Elbows flared, dumbbells touch chest.' },
+      { name: 'DB Renegade Row', equipment: '2× 20 lb DB', sets: 3, reps: '8/side', defaultWeight: '40', note: 'Plank hips locked square.' },
+      { name: 'DB Wrist Curl (Seated)', equipment: '2× 20 lb DB', sets: 3, reps: '15–20', defaultWeight: '40', note: 'Forearm flexor builder.' },
+      { name: 'DB Reverse Wrist Curl', equipment: '2× 20 lb DB', sets: 3, reps: '15', defaultWeight: '40', note: 'Forearm extensor balance.' },
+
+      // 20 lb Steel Mace
+      { name: 'Mace 10-to-2', equipment: '20 lb Mace', sets: 3, reps: '10/side', defaultWeight: '20', note: 'Alternating pendulum behind head.' },
+      { name: 'Mace Shield Cast', equipment: '20 lb Mace', sets: 3, reps: '10/side', defaultWeight: '20', note: 'Controlled side swing to front rack.' },
+      { name: 'Mace Grave Digger', equipment: '20 lb Mace', sets: 3, reps: '12/side', defaultWeight: '20', note: 'Hinge & pull rotational core move.' },
+      { name: 'Mace Overhead Press', equipment: '20 lb Mace', sets: 3, reps: '10/side', defaultWeight: '20', note: 'Offset grip forces massive shoulder stability.' },
+      { name: 'Mace Switch Squat', equipment: '20 lb Mace', sets: 3, reps: '10/side', defaultWeight: '20', note: 'Slide hand switch at the top of each squat.' },
+      { name: 'Mace Bent-Over Offset Row', equipment: '20 lb Mace', sets: 3, reps: '12/side', defaultWeight: '20', note: 'Anti-rotation back work.' },
+      { name: 'Mace Spear Thrust', equipment: '20 lb Mace', sets: 3, reps: '12/side', defaultWeight: '20', note: 'Dynamic core & shoulder press.' },
+      { name: 'Mace Reverse Lunge to Press', equipment: '20 lb Mace', sets: 3, reps: '8/side', defaultWeight: '20', note: 'Full-body conditioning finisher.' },
+
+      // Bodyweight
+      { name: 'Tempo Push-Ups (3s Lower)', equipment: 'Bodyweight', sets: 3, reps: '15–20', defaultWeight: 'BW', note: 'Chest to floor, full lockout.' },
+      { name: 'Diamond Push-Ups', equipment: 'Bodyweight', sets: 3, reps: '12–15', defaultWeight: 'BW', note: 'Tricep & inner chest focus.' },
+      { name: 'Decline Push-Ups (Feet Elevated)', equipment: 'Bodyweight', sets: 3, reps: '12–15', defaultWeight: 'BW', note: 'Upper chest bias.' },
+      { name: 'Archer Push-Ups', equipment: 'Bodyweight', sets: 3, reps: '6–8/side', defaultWeight: 'BW', note: 'Unilateral chest strength.' },
+      { name: 'Pike Push-Ups', equipment: 'Bodyweight', sets: 3, reps: '8–12', defaultWeight: 'BW', note: 'Hips high for shoulder overload.' },
+      { name: 'Hindu / Dive-Bomber Push-Ups', equipment: 'Bodyweight', sets: 3, reps: '10–12', defaultWeight: 'BW', note: 'Shoulders, chest, and spine mobility.' },
+      { name: 'Sissy Squat (Bodyweight)', equipment: 'Bodyweight', sets: 3, reps: '10–12', defaultWeight: 'BW', note: 'Deep quad stretch under control.' },
+      { name: 'Reverse Nordic Curl', equipment: 'Bodyweight', sets: 3, reps: '8–10', defaultWeight: 'BW', note: 'Eccentric quad strengthener.' },
+      { name: 'Hollow Body Hold', equipment: 'Bodyweight', sets: 3, reps: '30–45s', defaultWeight: 'BW', note: 'Lower back glued to the floor.' },
+      { name: 'Side Plank Hold', equipment: 'Bodyweight', sets: 3, reps: '30–45s/side', defaultWeight: 'BW', note: 'Hips stacked tall.' },
+      { name: 'Dead Bug (Slow)', equipment: 'Bodyweight', sets: 3, reps: '10/side', defaultWeight: 'BW', note: 'Exhale hard as opposite limbs extend.' }
+    ];
+
+    const STORAGE_KEY = 'garage_ripper_state_v1';
     const DEFAULT_STATE = {
       activeDay: 'day1',
-      checks: {},     // { "d1_e1_0": true }
-      notes: {},      // { "d1_e1": "felt strong" }
-      history: [],    // [ { id, date, dayId, dayTitle, setsDone, setsTotal, notesSnapshot } ]
-      updatedAt: 0
+      checks: {},
+      setLogs: {},
+      setCounts: {},
+      customExercises: {},
+      notes: {},
+      history: []
     };
 
-    let state = loadLocalState();
-    let currentUser = null;
-    let unsubscribeCloud = null;
-    let isApplyingCloudUpdate = false;
+    let state = loadState();
+    let activeEqFilter = 'all';
 
-    function loadLocalState() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          setLogs: parsed.setLogs || {},
+          setCounts: parsed.setCounts || {},
+          customExercises: parsed.customExercises || {}
+        };
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
 
     function saveState() {
-      state.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (currentUser && !isApplyingCloudUpdate) {
-        pushToCloud();
-      }
-    }
-
-    async function pushToCloud() {
-      if (!currentUser) return;
       try {
-        setSyncUI('syncing');
-        const ref = doc(db, 'users', currentUser.uid, 'workouts', 'state');
-        await setDoc(ref, state, { merge: true });
-        setSyncUI('synced');
-      } catch (err) {
-        console.error('Firestore save error:', err);
-        setSyncUI('error');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed', e);
       }
     }
 
-    function setSyncUI(status) {
-      const dot = document.getElementById('syncDot');
-      const label = document.getElementById('authBtnLabel');
-      const statusText = document.getElementById('syncStatusText');
-
-      if (!currentUser) {
-        dot.className = 'w-2 h-2 rounded-full bg-gray-500';
-        label.textContent = 'Sign in to Sync';
-        statusText.textContent = 'Saved locally on this device';
-        return;
-      }
-
-      const shortName = currentUser.displayName ? currentUser.displayName.split(' ')[0] : 'Synced';
-      if (status === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        label.textContent = 'Syncing...';
-        statusText.textContent = 'Syncing to Firebase cloud...';
-      } else if (status === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        label.textContent = `${shortName} (Err)`;
-        statusText.textContent = 'Cloud sync error — check Firestore Rules';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = `${shortName} • Synced`;
-        statusText.textContent = `Cloud sync active (${currentUser.email || 'Google'})`;
-      }
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (unsubscribeCloud) {
-        unsubscribeCloud();
-        unsubscribeCloud = null;
-      }
-
-      if (!user) {
-        setSyncUI('local');
-        return;
-      }
-
-      setSyncUI('syncing');
-      const ref = doc(db, 'users', user.uid, 'workouts', 'state');
-      try {
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          const remote = snap.data();
-          if ((remote.updatedAt || 0) >= (state.updatedAt || 0)) {
-            isApplyingCloudUpdate = true;
-            state = { ...structuredClone(DEFAULT_STATE), ...remote };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderAll();
-            isApplyingCloudUpdate = false;
-          } else {
-            await setDoc(ref, state, { merge: true });
-          }
-        } else {
-          await setDoc(ref, state, { merge: true });
-        }
-        setSyncUI('synced');
-
-        unsubscribeCloud = onSnapshot(ref, (docSnap) => {
-          if (!docSnap.exists()) return;
-          const remote = docSnap.data();
-          if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
-            isApplyingCloudUpdate = true;
-            state = { ...structuredClone(DEFAULT_STATE), ...remote };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderAll();
-            isApplyingCloudUpdate = false;
-          }
-          setSyncUI('synced');
-        });
-      } catch (err) {
-        console.error('Firebase init sync error:', err);
-        setSyncUI('error');
-      }
-    });
-
-    document.getElementById('authBtn').addEventListener('click', async () => {
-      if (currentUser) {
-        if (confirm('Sign out of Google sync on this device?')) {
-          await signOut(auth);
-          showToast('Signed out');
-        }
-      } else {
-        try {
-          await signInWithPopup(auth, provider);
-          showToast('Signed in & synced!');
-        } catch (err) {
-          console.error('Auth error:', err);
-          showToast('Sign-in failed');
-        }
-      }
-    });
-
-    // Toast Helper
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -470,12 +521,29 @@
       toastTimer = setTimeout(() => {
         el.classList.add('opacity-0', '-translate-y-2');
         el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+      }, 2000);
     }
 
-    // Rendering
     function getActiveDayObj() {
       return WORKOUT_DAYS.find(d => d.id === state.activeDay) || WORKOUT_DAYS[0];
+    }
+
+    function getDayExercises(day) {
+      const extras = Array.isArray(state.customExercises[day.id]) ? state.customExercises[day.id] : [];
+      return [...day.exercises, ...extras];
+    }
+
+    function getSetCount(ex) {
+      const custom = state.setCounts[ex.id];
+      return (typeof custom === 'number' && custom >= 1) ? custom : ex.sets;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
     }
 
     function renderDayTabs() {
@@ -483,13 +551,13 @@
       container.innerHTML = WORKOUT_DAYS.map(day => {
         const isActive = day.id === state.activeDay;
         return `
-          <button data-day="${day.id}" class="day-tab px-2 py-2.5 rounded-xl border text-center transition ${
+          <button data-day="${day.id}" class="day-tab px-2 py-2 rounded-lg text-center transition ${
             isActive
-              ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
-              : 'bg-surface border-borderSubtle text-gray-400 hover:bg-surfaceHover hover:text-gray-200'
+              ? 'bg-cyan-500 text-carbon font-bold shadow-md shadow-cyan-500/25'
+              : 'text-zinc-400 hover:text-white hover:bg-charcoalHover'
           }">
-            <div class="text-xs font-extrabold">${day.short}</div>
-            <div class="text-[10px] opacity-80 truncate">${day.label}</div>
+            <div class="font-display text-xs font-bold leading-tight">${day.short}</div>
+            <div class="text-[10px] ${isActive ? 'text-carbon/80 font-semibold' : 'text-zinc-500'} truncate">${day.label}</div>
           </button>
         `;
       }).join('');
@@ -505,6 +573,7 @@
 
     function renderSummaryAndExercises() {
       const day = getActiveDayObj();
+      const exercises = getDayExercises(day);
       document.getElementById('dayBadge').textContent = day.short;
       document.getElementById('dayFocus').textContent = day.focus;
       document.getElementById('dayTitle').textContent = day.title;
@@ -513,55 +582,99 @@
       let doneSets = 0;
 
       const listEl = document.getElementById('exercisesList');
-      listEl.innerHTML = day.exercises.map(ex => {
-        totalSets += ex.sets;
-        let checksHtml = '';
-        for (let i = 0; i < ex.sets; i++) {
+      listEl.innerHTML = exercises.map(ex => {
+        const count = getSetCount(ex);
+        let exDone = 0;
+        let rowsHtml = '';
+
+        for (let i = 0; i < count; i++) {
+          totalSets++;
           const key = `${ex.id}_${i}`;
           const checked = Boolean(state.checks[key]);
-          if (checked) doneSets++;
-          checksHtml += `
-            <button data-check="${key}" class="set-btn w-10 h-10 rounded-xl border flex flex-col items-center justify-center transition ${
-              checked
-                ? 'bg-emerald-500 border-emerald-400 text-[#0f1115]'
-                : 'bg-bgBase border-borderSubtle text-gray-400 hover:border-emerald-500/40'
-            }">
-              <span class="text-[10px] font-bold leading-none">S${i + 1}</span>
-              ${checked ? '<svg class="w-3.5 h-3.5 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>' : ''}
-            </button>
+          if (checked) {
+            doneSets++;
+            exDone++;
+          }
+          const log = state.setLogs[key] || {};
+          const wVal = log.weight !== undefined ? log.weight : (ex.defaultWeight || '');
+          const rVal = log.reps !== undefined ? log.reps : '';
+          const canRemove = i >= ex.sets;
+
+          rowsHtml += `
+            <div class="flex items-center gap-2 bg-carbon border ${checked ? 'border-cyan-500/50 bg-cyan-500/[0.06]' : 'border-razor'} rounded-lg px-2 py-1.5 transition">
+              <button data-check="${key}" class="set-btn w-7 h-7 rounded-md border shrink-0 flex items-center justify-center transition ${
+                checked
+                  ? 'bg-cyan-500 border-cyan-400 text-carbon'
+                  : 'bg-charcoal border-razor text-zinc-400 hover:border-cyan-400/60'
+              }" title="Mark set complete">
+                ${checked
+                  ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'
+                  : `<span class="text-[11px] font-bold tabular">${i + 1}</span>`}
+              </button>
+
+              <div class="flex-1 grid grid-cols-2 gap-1.5">
+                <div class="relative">
+                  <input data-log-key="${key}" data-log-field="weight" type="text" value="${escapeHtml(wVal)}" placeholder="Wt" class="set-log-input w-full bg-charcoal border border-razor rounded-md pl-2 pr-7 py-1 text-xs font-semibold text-white placeholder-zinc-600 focus:outline-none focus:border-cyan-400 tabular" />
+                  <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-zinc-500 pointer-events-none">LB</span>
+                </div>
+                <div class="relative">
+                  <input data-log-key="${key}" data-log-field="reps" type="text" value="${escapeHtml(rVal)}" placeholder="${escapeHtml(ex.reps)}" class="set-log-input w-full bg-charcoal border border-razor rounded-md pl-2 pr-8 py-1 text-xs font-semibold text-white placeholder-zinc-600 focus:outline-none focus:border-cyan-400 tabular" />
+                  <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-zinc-500 pointer-events-none">REP</span>
+                </div>
+              </div>
+
+              ${canRemove ? `
+                <button data-remove-set="${ex.id}" class="remove-set-btn w-6 h-6 rounded text-zinc-500 hover:text-amber-400 hover:bg-amber-500/10 flex items-center justify-center shrink-0 transition" title="Remove extra set">
+                  &times;
+                </button>
+              ` : '<div class="w-6 shrink-0"></div>'}
+            </div>
           `;
         }
 
+        const exPct = count ? Math.round((exDone / count) * 100) : 0;
         const savedNote = state.notes[ex.id] || '';
+        const isSuperset = ex.superset && (ex.superset.startsWith('A') || ex.superset.startsWith('B'));
+
         return `
-          <article class="bg-surface border border-borderSubtle rounded-2xl p-4 space-y-3">
+          <article class="gr-card rounded-2xl p-4 space-y-2.5 ${isSuperset ? 'border-l-2 border-l-cyan-500' : ''}">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold">${ex.superset}</span>
-                  <span class="text-[11px] text-gray-400 font-medium">${ex.equipment}</span>
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold tracking-wider">${escapeHtml(ex.superset || 'ADD')}</span>
+                  <span class="text-[11px] text-zinc-400 font-medium">${escapeHtml(ex.equipment)}</span>
+                  ${ex.isCustom ? `<button data-del-ex="${ex.id}" class="del-ex-btn text-[10px] text-amber-400 hover:text-amber-300 font-semibold ml-1">Remove</button>` : ''}
                 </div>
-                <h3 class="text-sm font-bold text-white leading-snug">${ex.name}</h3>
+                <h3 class="font-display text-sm font-bold text-white leading-snug">${escapeHtml(ex.name)}</h3>
               </div>
-              <div class="text-right shrink-0">
-                <div class="text-xs font-extrabold text-emerald-400">${ex.sets} × ${ex.reps}</div>
-                <div class="text-[10px] text-gray-400">Tempo ${ex.tempo}</div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right">
+                  <div class="font-display text-xs font-bold text-cyan-400 tabular">${count} × ${escapeHtml(ex.reps)}</div>
+                  <div class="text-[10px] text-zinc-500">${escapeHtml(ex.tempo || '')}</div>
+                </div>
+                <button data-add-set="${ex.id}" data-base-sets="${ex.sets}" class="add-set-btn w-8 h-8 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 flex items-center justify-center transition" title="Add an extra set">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
               </div>
             </div>
 
-            <p class="text-[11px] text-gray-400 leading-relaxed">${ex.note}</p>
-
-            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
-              <div class="flex items-center gap-2">${checksHtml}</div>
-              <input data-note="${ex.id}" type="text" value="${escapeHtml(savedNote)}" placeholder="Notes / weight / reps..." class="note-input flex-1 min-w-[140px] bg-bgBase border border-borderSubtle rounded-lg px-2.5 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-500/60" />
+            <div class="h-[2px] w-full bg-carbon rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-300" style="width:${exPct}%"></div>
             </div>
+
+            ${ex.note ? `<p class="text-[11px] text-zinc-400 leading-relaxed">${escapeHtml(ex.note)}</p>` : ''}
+
+            <div class="space-y-1.5">${rowsHtml}</div>
+
+            <input data-note="${ex.id}" type="text" value="${escapeHtml(savedNote)}" placeholder="Notes (tempo, cue, next goal)..." class="note-input w-full bg-carbon border border-razor rounded-lg px-2.5 py-1.5 text-[11px] text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-cyan-400" />
           </article>
         `;
       }).join('');
 
       const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
       document.getElementById('completionPct').textContent = `${pct}%`;
-      document.getElementById('completionCount').textContent = `(${doneSets}/${totalSets} sets)`;
+      document.getElementById('completionCount').textContent = `(${doneSets}/${totalSets})`;
       document.getElementById('progressRing').setAttribute('stroke-dasharray', `${pct}, 100`);
 
       listEl.querySelectorAll('.set-btn').forEach(btn => {
@@ -578,10 +691,57 @@
         });
       });
 
+      listEl.querySelectorAll('.set-log-input').forEach(input => {
+        input.addEventListener('change', () => {
+          const key = input.dataset.logKey;
+          const field = input.dataset.logField;
+          if (!state.setLogs[key]) state.setLogs[key] = {};
+          state.setLogs[key][field] = input.value.trim();
+          saveState();
+        });
+      });
+
+      listEl.querySelectorAll('.add-set-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.addSet;
+          const base = Number(btn.dataset.baseSets) || 3;
+          const current = typeof state.setCounts[exId] === 'number' ? state.setCounts[exId] : base;
+          state.setCounts[exId] = current + 1;
+          saveState();
+          renderSummaryAndExercises();
+          showToast(`Added set ${current + 1}`);
+        });
+      });
+
+      listEl.querySelectorAll('.remove-set-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.removeSet;
+          const current = state.setCounts[exId];
+          if (typeof current === 'number' && current > 1) {
+            const removeIdx = current - 1;
+            delete state.checks[`${exId}_${removeIdx}`];
+            delete state.setLogs[`${exId}_${removeIdx}`];
+            state.setCounts[exId] = current - 1;
+            saveState();
+            renderSummaryAndExercises();
+          }
+        });
+      });
+
+      listEl.querySelectorAll('.del-ex-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const exId = btn.dataset.delEx;
+          const arr = state.customExercises[day.id] || [];
+          state.customExercises[day.id] = arr.filter(x => x.id !== exId);
+          saveState();
+          renderSummaryAndExercises();
+          showToast('Exercise removed');
+        });
+      });
+
       listEl.querySelectorAll('.note-input').forEach(input => {
         input.addEventListener('change', () => {
-          const id = input.dataset.note;
-          state.notes[id] = input.value.trim();
+          state.notes[input.dataset.note] = input.value.trim();
           saveState();
         });
       });
@@ -592,24 +752,151 @@
       document.getElementById('historyCount').textContent = history.length;
       const list = document.getElementById('historyList');
       if (!history.length) {
-        list.innerHTML = `<p class="text-xs text-gray-500 py-2 text-center">No logged workouts yet. Tap "Finish &amp; Log Workout" when done.</p>`;
+        list.innerHTML = `<p class="text-xs text-zinc-500 py-2 text-center">No logged workouts yet. Tap "Finish &amp; Log Workout" when done.</p>`;
         return;
       }
 
       list.innerHTML = history.slice().reverse().map(entry => {
         const dt = new Date(entry.date).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         return `
-          <div class="bg-bgBase border border-borderSubtle rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="bg-carbon border border-razor rounded-xl p-3 flex items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-bold text-white">${escapeHtml(entry.dayTitle)}</div>
-              <div class="text-[11px] text-gray-400">${dt}</div>
+              <div class="font-display text-xs font-bold text-white">${escapeHtml(entry.dayTitle)}</div>
+              <div class="text-[11px] text-zinc-400">${dt}</div>
             </div>
-            <div class="text-right">
-              <div class="text-xs font-extrabold text-emerald-400">${entry.setsDone}/${entry.setsTotal} sets</div>
-            </div>
+            <div class="font-display text-xs font-bold text-cyan-400 tabular">${entry.setsDone}/${entry.setsTotal} sets</div>
           </div>
         `;
       }).join('');
+    }
+
+    // Live Autocomplete + Library Filtering
+    const customNameInput = document.getElementById('customExName');
+    const autoDropdown = document.getElementById('autocompleteDropdown');
+
+    function getFilteredLibrary(queryText = '') {
+      const q = queryText.trim().toLowerCase();
+      return EXERCISE_LIBRARY.filter(item => {
+        const matchesEq = activeEqFilter === 'all' || item.equipment.includes(activeEqFilter);
+        const matchesQ = !q || item.name.toLowerCase().includes(q) || item.equipment.toLowerCase().includes(q);
+        return matchesEq && matchesQ;
+      });
+    }
+
+    function renderAutocomplete(queryText = '') {
+      const q = queryText.trim().toLowerCase();
+      const matches = EXERCISE_LIBRARY.filter(item =>
+        !q || item.name.toLowerCase().includes(q) || item.equipment.toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        autoDropdown.classList.add('hidden');
+        return;
+      }
+
+      autoDropdown.innerHTML = matches.map(item => `
+        <button type="button" data-auto-name="${escapeHtml(item.name)}" class="auto-opt w-full text-left px-3 py-2 hover:bg-cyan-500/15 transition flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-white truncate">${escapeHtml(item.name)}</span>
+          <span class="text-[10px] text-cyan-400 shrink-0">${escapeHtml(item.equipment)}</span>
+        </button>
+      `).join('');
+      autoDropdown.classList.remove('hidden');
+
+      autoDropdown.querySelectorAll('.auto-opt').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          const found = EXERCISE_LIBRARY.find(i => i.name === btn.dataset.autoName);
+          if (!found) return;
+          customNameInput.value = found.name;
+          document.getElementById('customExEquip').value = found.equipment;
+          document.getElementById('customExSets').value = found.sets;
+          document.getElementById('customExReps').value = found.reps;
+          document.getElementById('customExWeight').value = found.defaultWeight || '';
+          autoDropdown.classList.add('hidden');
+          renderLibrary(found.name);
+        });
+      });
+    }
+
+    function renderLibrary(filter = '') {
+      const items = getFilteredLibrary(filter);
+      document.getElementById('libraryCount').textContent = items.length;
+      const list = document.getElementById('libraryList');
+      if (!items.length) {
+        list.innerHTML = `<p class="text-xs text-zinc-500 text-center py-3">No matching exercises — tap "+ Add to Day" above to save it as custom.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <button data-lib-name="${escapeHtml(item.name)}" class="lib-item-btn w-full text-left bg-carbon hover:bg-charcoalHover border border-razor hover:border-cyan-500/45 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 transition">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</div>
+            <div class="text-[10px] text-zinc-400">${escapeHtml(item.equipment)} • ${item.sets} × ${escapeHtml(item.reps)}</div>
+          </div>
+          <span class="px-2 py-1 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold shrink-0">+ Add</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.lib-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = EXERCISE_LIBRARY.find(i => i.name === btn.dataset.libName);
+          if (!found) return;
+          addExerciseToCurrentDay({
+            name: found.name,
+            equipment: found.equipment,
+            sets: found.sets,
+            reps: found.reps,
+            defaultWeight: found.defaultWeight,
+            note: found.note
+          });
+          closeAddModal();
+        });
+      });
+    }
+
+    customNameInput.addEventListener('focus', () => renderAutocomplete(customNameInput.value));
+    customNameInput.addEventListener('input', () => {
+      renderAutocomplete(customNameInput.value);
+      renderLibrary(customNameInput.value);
+    });
+    customNameInput.addEventListener('blur', () => {
+      setTimeout(() => autoDropdown.classList.add('hidden'), 150);
+    });
+
+    document.querySelectorAll('.eq-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEqFilter = btn.dataset.eq;
+        document.querySelectorAll('.eq-filter').forEach(b => {
+          if (b.dataset.eq === activeEqFilter) {
+            b.className = 'eq-filter px-2 py-0.5 rounded text-[10px] font-bold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300';
+          } else {
+            b.className = 'eq-filter px-2 py-0.5 rounded text-[10px] font-semibold border border-razor bg-carbon text-zinc-400';
+          }
+        });
+        renderLibrary(customNameInput.value);
+      });
+    });
+
+    function addExerciseToCurrentDay({ name, equipment, sets, reps, defaultWeight = '', note = '' }) {
+      const day = getActiveDayObj();
+      if (!Array.isArray(state.customExercises[day.id])) {
+        state.customExercises[day.id] = [];
+      }
+      state.customExercises[day.id].push({
+        id: 'cust_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        superset: 'ADD',
+        name,
+        equipment: equipment || 'Custom',
+        sets: Math.max(1, Number(sets) || 3),
+        reps: reps || '10–12',
+        tempo: 'Controlled',
+        defaultWeight,
+        note,
+        isCustom: true
+      });
+      saveState();
+      renderSummaryAndExercises();
+      showToast(`Added ${name}`);
     }
 
     function renderAll() {
@@ -618,22 +905,51 @@
       renderHistory();
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
+    // Add Exercise Modal Controls
+    const addModal = document.getElementById('addExerciseModal');
+    function openAddModal() {
+      renderLibrary(customNameInput.value);
+      addModal.classList.remove('hidden');
+      addModal.classList.add('flex');
+      setTimeout(() => customNameInput.focus(), 60);
     }
+    function closeAddModal() {
+      addModal.classList.add('hidden');
+      addModal.classList.remove('flex');
+      autoDropdown.classList.add('hidden');
+    }
+    document.getElementById('openAddExerciseBtn').addEventListener('click', openAddModal);
+    document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+    addModal.addEventListener('click', (e) => {
+      if (e.target === addModal) closeAddModal();
+    });
+    document.getElementById('addCustomExBtn').addEventListener('click', () => {
+      const name = customNameInput.value.trim();
+      if (!name) {
+        showToast('Enter an exercise name');
+        return;
+      }
+      const equipment = document.getElementById('customExEquip').value.trim() || 'Custom';
+      const sets = Number(document.getElementById('customExSets').value) || 3;
+      const reps = document.getElementById('customExReps').value.trim() || '10–12';
+      const defaultWeight = document.getElementById('customExWeight').value.trim() || '';
+      const matched = EXERCISE_LIBRARY.find(i => i.name.toLowerCase() === name.toLowerCase());
+      addExerciseToCurrentDay({ name, equipment, sets, reps, defaultWeight, note: matched ? matched.note : '' });
+      customNameInput.value = '';
+      document.getElementById('customExWeight').value = '';
+      closeAddModal();
+    });
 
-    // Actions
+    // Finish / Reset / History
     document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
       const day = getActiveDayObj();
+      const exercises = getDayExercises(day);
       let setsTotal = 0;
       let setsDone = 0;
-      day.exercises.forEach(ex => {
-        setsTotal += ex.sets;
-        for (let i = 0; i < ex.sets; i++) {
+      exercises.forEach(ex => {
+        const count = getSetCount(ex);
+        setsTotal += count;
+        for (let i = 0; i < count; i++) {
           if (state.checks[`${ex.id}_${i}`]) setsDone++;
         }
       });
@@ -657,10 +973,11 @@
     });
 
     document.getElementById('resetDayBtn').addEventListener('click', () => {
-      if (!confirm('Clear all checked sets for this day?')) return;
       const day = getActiveDayObj();
-      day.exercises.forEach(ex => {
-        for (let i = 0; i < ex.sets; i++) {
+      const exercises = getDayExercises(day);
+      exercises.forEach(ex => {
+        const count = getSetCount(ex);
+        for (let i = 0; i < count; i++) {
           delete state.checks[`${ex.id}_${i}`];
         }
       });
@@ -681,7 +998,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `workout-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `garage-ripper-backup-${new Date().toISOString().slice(0,10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -721,7 +1038,7 @@
       }
     });
 
-    // Session Timer (30:00)
+    // 30:00 Session Timer
     let sessionSec = 1800;
     let sessionInterval = null;
     function formatMMSS(sec) {
@@ -775,9 +1092,9 @@
       document.querySelectorAll('.rest-preset').forEach(btn => {
         const val = Number(btn.dataset.rest);
         if (val === restDuration) {
-          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-400 transition';
+          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-bold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300 transition';
         } else {
-          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border border-borderSubtle bg-surface text-gray-400 hover:text-white transition';
+          btn.className = 'rest-preset px-2.5 py-1 rounded-lg text-xs font-semibold border border-razor bg-charcoal text-zinc-400 hover:text-white transition';
         }
       });
     }
