@@ -1145,3 +1145,34 @@
   </script>
 </body>
 </html>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCDCqGbvacyJkNwUhFlrl54sIeOebbEeRU",
+    authDomain: "workout-app1-9c5cb.firebaseapp.com",
+    projectId: "workout-app1-9c5cb",
+    storageBucket: "workout-app1-9c5cb.firebasestorage.app",
+    messagingSenderId: "1035072450570",
+    appId: "1:1035072450570:web:611f6caf1cb13b7cf6eff3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+</script>
